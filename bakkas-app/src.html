@@ -1,0 +1,597 @@
+<title>بكّاس الأشكال</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a classroom party game for grade 9
+   IDEA a teacher's chalkboard with white shape cards pinned to it
+   PICTURE a row of shape cards: four squares and one tilted rhombus marked ؟ (the bakas)
+   COLOUR board green ground, chalk-white ink, sunflower yellow for actions, coral for the bakas and objections
+   TYPE Tajawal 800 display + Tajawal 400/700 text
+   LAYOUT one centred 560px column on every width: header, the screen's picture or card, then controls */
+:root{color-scheme:light dark;--bg:light-dark(#0f5a45,#0a3a2d);--panel:light-dark(#167058,#0f4f3f);--line:light-dark(#4a9a82,#2f6e5c);--ink:#f7f4ea;--soft:#cfe5db;--yel:#ffd43b;--yelink:#2a2000;--cor:#ff7b5c;--corink:#2a0d05;--paper:#fffdf7}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{min-height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Tajawal,"Noto Naskh Arabic",system-ui,sans-serif;overflow-x:clip}
+#app{max-width:600px;margin:0 auto;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));padding-bottom:calc(32px + env(safe-area-inset-bottom,0px))}
+.top{display:flex;align-items:center;gap:10px;padding-block:12px;border-bottom:1px solid var(--line);margin-bottom:18px}
+.top .brand{all:unset;cursor:pointer;font-weight:800;font-size:19px}
+.top .rd{margin-inline-start:auto;color:var(--soft);font-size:15px;white-space:nowrap}
+.top .x{all:unset;cursor:pointer;color:var(--soft);font-size:15px;padding:6px 10px;border:1px solid var(--line);border-radius:10px}
+h1{font-size:clamp(28px,7vw,40px);line-height:1.15;margin:4px 0 8px;font-weight:800;letter-spacing:-.01em}
+h1.big{font-size:clamp(40px,11vw,60px);margin-top:18px}
+h2{font-size:24px;margin:0 0 6px;font-weight:800}
+h3{font-size:17px;margin:18px 0 8px;color:var(--soft);font-weight:700}
+.lead{color:var(--soft);margin:0 0 14px}
+.kick{color:var(--yel);font-weight:700;margin:0}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:18px}
+.acts{display:grid;gap:10px;margin-top:16px}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.row>*{flex:1 1 140px}
+.btn{font-family:inherit;font-weight:700;font-size:18px;line-height:1.2;min-height:52px;padding:12px 18px;border-radius:16px;border:2px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;touch-action:manipulation}
+.btn:hover{border-color:var(--soft)}
+.btn:focus-visible,.chip:focus-visible,.seg button:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.btn:active{transform:translateY(1px)}
+.btn.pri{background:var(--yel);border-color:var(--yel);color:var(--yelink)}
+.btn.warn{background:var(--cor);border-color:var(--cor);color:var(--corink)}
+.btn.ghost{border-style:dashed}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.hero{margin-top:6px;background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:22px 12px 18px;overflow:hidden}
+.fan{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;align-items:center}
+.hc{background:var(--paper);border-radius:12px;padding:4px;box-shadow:0 3px 0 rgba(0,0,0,.25);position:relative;transform:rotate(-3deg)}
+.hc:nth-child(even){transform:rotate(3deg)}
+.hc.odd{transform:rotate(-9deg) translateY(-6px);outline:4px solid var(--cor)}
+.hc b{position:absolute;top:-12px;left:-8px;background:var(--cor);color:var(--corink);width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:20px}
+.hero p{margin:14px 6px 0;color:var(--soft);font-size:15px;text-align:center}
+svg{display:block;width:100%;height:auto}
+.nomarks .marks{display:none}
+.card{margin:0;background:var(--paper);color:#212529;border-radius:18px;padding:8px 8px 10px;text-align:center}
+.card figcaption{font-weight:800;font-size:18px}
+.card small{display:block;font-weight:500;color:#5c636a;font-size:14px}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-block:12px}
+.pass{text-align:center;padding-block:28px}
+.pass .who{font-size:clamp(40px,12vw,64px);font-weight:800;color:var(--yel);line-height:1.1;margin:8px 0 18px;overflow-wrap:anywhere}
+.hold{position:relative;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:none;background:var(--paper);color:#212529;border-radius:22px;min-height:360px;display:grid;place-items:center;cursor:pointer;overflow:hidden}
+.hold .cover{position:absolute;inset:0;display:grid;place-content:center;gap:10px;text-align:center;background:repeating-linear-gradient(45deg,#1c7a60 0 14px,#18705a 14px 28px);color:var(--ink);font-weight:800;font-size:22px;padding:20px}
+.hold .cover span{font-weight:500;font-size:16px;color:var(--soft)}
+.hold .face{width:min(100%,340px);text-align:center;padding:10px}
+.hold .face b{font-size:26px}
+.hold.show .cover{display:none}
+.hint{margin-top:12px;background:var(--paper);color:#212529;border-radius:14px;padding:12px 14px;border-inline-start:6px solid var(--yel)}
+.timer{margin-top:14px}
+.timer span{font-size:34px;font-weight:800;font-variant-numeric:tabular-nums}
+.timer.out span{color:var(--cor);font-size:24px}
+.timer i{display:block;height:10px;border-radius:9px;background:var(--bg);overflow:hidden;margin-top:6px}
+.timer b{display:block;height:100%;background:var(--yel);width:100%;transition:width .25s linear}
+.qcard{margin-top:12px;background:var(--paper);color:#212529;border-radius:14px;padding:14px;font-size:19px;font-weight:700}
+.strip{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+.strip span{padding:4px 10px;border-radius:99px;border:1px solid var(--line);font-size:14px;color:var(--soft)}
+.strip span.now{background:var(--yel);color:var(--yelink);border-color:var(--yel);font-weight:700}
+.strip span.done{opacity:.5}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-family:inherit;font-weight:600;font-size:16px;line-height:1;min-height:44px;padding:10px 14px;border-radius:99px;border:2px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.chip.on{background:var(--yel);color:var(--yelink);border-color:var(--yel)}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{flex:1 1 70px;font-family:inherit;font-weight:700;font-size:16px;line-height:1;min-height:44px;border-radius:12px;border:2px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.seg button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.set{display:grid;gap:4px;padding-block:10px;border-bottom:1px solid var(--line)}
+.set:last-child{border-bottom:0}
+.set label,.set .lb{font-weight:700}
+.set small{color:var(--soft);font-size:14px}
+.plist{display:grid;gap:8px}
+.prow{display:flex;gap:8px;align-items:center}
+.prow b{width:28px;text-align:center;color:var(--soft)}
+input[type=text]{flex:1;font-family:inherit;font-weight:500;font-size:17px;min-height:48px;padding:8px 12px;border-radius:12px;border:2px solid var(--line);background:var(--paper);color:#212529;width:100%}
+.del{all:unset;cursor:pointer;width:44px;height:44px;display:grid;place-items:center;border-radius:12px;border:1px solid var(--line);color:var(--soft)}
+.err{color:var(--cor);font-weight:700;margin:10px 0 0}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.opt{all:unset;cursor:pointer;background:var(--paper);color:#212529;border-radius:16px;padding:6px 6px 10px;text-align:center;font-weight:800;border:4px solid transparent}
+.opt:hover,.opt:focus-visible{border-color:var(--yel)}
+.vbar{display:grid;grid-template-columns:7em minmax(0,1fr) 2.2em;gap:8px;align-items:center;margin-block:6px}
+.vbar i{display:block;height:22px;border-radius:6px;background:var(--bg)}
+.vbar i b{display:block;height:100%;border-radius:6px;background:var(--soft)}
+.vbar.top i b{background:var(--cor)}
+.vbar span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.big-msg{font-size:22px;font-weight:800;margin:10px 0}
+.pts{list-style:none;padding:0;margin:0;display:grid;gap:6px}
+.pts li{display:flex;justify-content:space-between;gap:10px;padding:8px 12px;border-radius:12px;background:var(--bg)}
+.pts li em{font-style:normal;font-weight:800;white-space:nowrap}
+.pts .plus{color:var(--yel)}
+.pts .minus{color:var(--cor)}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px;background:var(--paper);color:#212529;border-radius:14px;overflow:hidden}
+th,td{padding:8px 8px;border-bottom:1px solid #e3e3e3;text-align:start;vertical-align:middle}
+th{font-weight:800;background:#f1efe6}
+td.m{text-align:center;font-weight:800;font-size:18px;width:4.2em}
+td.y{color:#2f9e44}
+td.n{color:#c92a2a}
+tr.dif td{background:#fff3bf}
+.sum{margin-top:14px;font-size:19px;font-weight:700;background:var(--yel);color:var(--yelink);border-radius:14px;padding:14px}
+.obj{background:var(--bg);border-radius:14px;padding:12px;margin-block:8px}
+.obj .row{margin-top:8px}
+.verdict{font-weight:700;color:var(--yel)}
+.lib{display:grid;gap:14px}
+.libc{display:grid;grid-template-columns:150px minmax(0,1fr);gap:14px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:12px}
+.libc ul{margin:4px 0 0;padding-inline-start:18px;font-size:15px;color:var(--soft)}
+.libc h2{font-size:20px}
+.steps{padding-inline-start:22px;margin:0}
+.steps li{margin-block:8px}
+.board{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.board li{display:grid;grid-template-columns:2em minmax(0,1fr) auto auto;gap:10px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px 14px}
+.board li:first-child{border-color:var(--yel)}
+.board .n{color:var(--soft);font-weight:800}
+.board .s{font-size:22px;font-weight:800;white-space:nowrap}
+.board .d{font-size:14px;white-space:nowrap;color:var(--soft)}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.55);display:flex;align-items:flex-end;justify-content:center;z-index:5}
+.sheet{background:var(--bg);border:1px solid var(--line);border-radius:22px 22px 0 0;width:min(600px,100%);max-height:92vh;overflow:auto;padding:20px max(5vw,16px) calc(20px + env(safe-area-inset-bottom,0px))}
+@media(max-width:420px){.libc{grid-template-columns:110px minmax(0,1fr)}.vbar{grid-template-columns:5.5em minmax(0,1fr) 2em}}
+@media(prefers-reduced-motion:reduce){.timer b{transition:none}}
+</style>
+
+<div id="app"></div>
+
+<script>
+{
+const SVG = __SVGS__;
+const SH = [
+  {id:'parallelogram', n:'متوازي الأضلاع'},
+  {id:'rectangle', n:'المستطيل'},
+  {id:'square', n:'المربع'},
+  {id:'rhombus', n:'المعين'},
+  {id:'trapezoid', n:'شبه المنحرف'},
+  {id:'kite', n:'الطائرة الورقية'}
+];
+// order of each truth string: parallelogram, rectangle, square, rhombus, trapezoid, kite
+const PROPS = [
+  ['الأضلاع المتقابلة متوازية','111100'],
+  ['زوج واحد فقط من الأضلاع المتوازية','000010'],
+  ['الأضلاع المتقابلة متساوية في الطول','111100'],
+  ['جميع الأضلاع متساوية في الطول','001100'],
+  ['زوجان من الأضلاع المتجاورة متساويان في الطول','001101'],
+  ['الزوايا المتقابلة متساوية في القياس','111100'],
+  ['زوج واحد فقط من الزوايا المتقابلة متساوٍ','000001'],
+  ['قياس كل زاوية 90°','011000'],
+  ['القطران ينصّف كل منهما الآخر','111100'],
+  ['القطران متساويان في الطول','011000'],
+  ['القطران متعامدان','001101'],
+  ['القطران ينصّفان الزوايا المتقابلة','001100']
+];
+// extra true-for-both statements used only by the hint card
+const HINTX = [
+  ['مجموع قياسات زواياه الداخلية 360°','111111'],
+  ['فيه زوج واحد على الأقل من الأضلاع المتوازية','111110'],
+  ['فيه زوجان من الأضلاع المتساوية في الطول','111101'],
+  ['فيه زوج واحد على الأقل من الزوايا المتقابلة المتساوية','111101']
+];
+// [shape A, shape B, difficulty 1-3, revealing question, summary]
+const PAIRS = [
+  [0,4,1,'كم زوجاً من الأضلاع المتوازية فيه؟','متوازي الأضلاع فيه زوجان من الأضلاع المتوازية، وشبه المنحرف فيه زوج واحد فقط.'],
+  [1,4,1,'هل زواياه قائمة؟','المستطيل زواياه قائمة وفيه زوجان متوازيان، وشبه المنحرف زوج واحد.'],
+  [3,4,1,'هل جميع أضلاعه متساوية في الطول؟','المعين أضلاعه متساوية وفيه زوجان متوازيان، وشبه المنحرف زوج واحد.'],
+  [2,0,1,'هل زواياه قائمة؟','كل مربع متوازي أضلاع، لكن ليس كل متوازي أضلاع مربعاً.'],
+  [2,1,2,'هل قطراه متعامدان؟','كل مربع مستطيل، لكن ليس كل مستطيل مربعاً.'],
+  [1,0,2,'هل يقف مستقيماً كإطار الباب؟','كل مستطيل متوازي أضلاع، لكن ليس كل متوازي أضلاع مستطيلاً.'],
+  [3,0,2,'لو طويته على قطره، هل يتطابق النصفان؟','كل معين متوازي أضلاع، لكن ليس كل متوازي أضلاع معيناً.'],
+  [2,5,2,'هل فيه أضلاع متوازية؟','قطرا المربع والطائرة الورقية متعامدان، لكن المربع وحده أضلاعه متوازية وزواياه قائمة.'],
+  [5,0,2,'الأضلاع المتساوية في الطول: متجاورة أم متقابلة؟','في الاثنين زوجان من الأضلاع المتساوية: متجاورة في الطائرة الورقية، ومتقابلة في متوازي الأضلاع.'],
+  [2,3,3,'هل قطراه متساويان في الطول؟','كل مربع معين، لكن ليس كل معين مربعاً.'],
+  [1,3,3,'قطراه متساويان أم متعامدان؟','المستطيل والمعين كلاهما متوازي أضلاع: الأول قطراه متساويان، والثاني قطراه متعامدان.'],
+  [3,5,3,'هل فيه أضلاع متوازية؟','كل معين طائرة ورقية، لكن ليس كل طائرة ورقية معيناً.']
+];
+// [topic, question, numeric (banned at beginner)]
+const QB = [
+  ['الأضلاع','هل أضلاعه المتقابلة متوازية؟'],
+  ['الأضلاع','هل جميع أضلاعه متساوية في الطول؟'],
+  ['الأضلاع','هل فيه ضلعان متجاوران متساويان في الطول؟'],
+  ['الأضلاع','كم زوجاً من الأضلاع المتوازية فيه؟',1],
+  ['الزوايا','هل زواياه المتقابلة متساوية في القياس؟'],
+  ['الزوايا','هل فيه زاوية قائمة؟'],
+  ['الزوايا','كم زاوية قائمة فيه؟',1],
+  ['الزوايا','هل فيه زاوية منفرجة؟'],
+  ['القطران','هل قطراه متساويان في الطول؟'],
+  ['القطران','هل قطراه متعامدان؟'],
+  ['القطران','هل ينصّف كل من قطريه الآخر؟'],
+  ['التماثل','هل له محور تماثل؟'],
+  ['التماثل','لو طويته على أحد قطريه، هل يتطابق النصفان؟'],
+  ['الحياة اليومية','أين تراه في البيت أو المدرسة؟'],
+  ['الحياة اليومية','هل تراه في إطار نافذة أو باب؟'],
+  ['الحالات الخاصة','هل هو حالة خاصة من متوازي الأضلاع؟']
+];
+const LEVELS = [[1,'مبتدئ'],[2,'متوسط'],[3,'متقدم']];
+const DEF = {level:1, two:false, rounds:5, timer:20, qr:1, disc:2, sd:false, hint:true, shapes:[0,1,2,3,4,5]};
+const GAME = ['reveal','play','vote','result','review','diff','scores'];
+
+const app = document.getElementById('app');
+const esc = t => String(t).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num = n => Number(n).toLocaleString('ar-EG');
+const rnd = n => Math.floor(Math.random()*n);
+const shuffle = a => { a = a.slice(); for (let i = a.length-1; i > 0; i--) { const j = rnd(i+1); [a[i],a[j]] = [a[j],a[i]]; } return a; };
+const store = {
+  get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+};
+const card = (i, cap, sub) => `<figure class="card">${SVG[SH[i].id]}<figcaption>${cap}${sub ? `<small>${sub}</small>` : ''}</figcaption></figure>`;
+const signed = p => '<bdi dir="ltr">' + (p > 0 ? '+' : '−') + num(Math.abs(p)) + '</bdi>';
+
+let S;
+function fresh() {
+  return {screen:'home', players:store.get('bk.players', ['أحمد','مريم','سالم','فاطمة','خالد']),
+    set:Object.assign({}, DEF, store.get('bk.set', {})), scores:[], round:0, used:[], flip:{}, hintUsed:{}, r:null, modal:null, err:''};
+}
+const nm = i => esc(S.players[i]);
+const nBakas = () => { const n = S.players.length; return n <= 5 ? 1 : n <= 8 ? (S.set.two ? 2 : 1) : 2; };
+const poolIds = () => PAIRS.map((p,i) => i).filter(i => {
+  const p = PAIRS[i];
+  return p[2] <= S.set.level && S.set.shapes.includes(p[0]) && S.set.shapes.includes(p[1]);
+});
+
+function newSession() {
+  S.scores = S.players.map(() => 0);
+  S.round = 0; S.used = []; S.hintUsed = {}; S.flip = {};
+  PAIRS.forEach((p,i) => S.flip[i] = Math.random() < .5);
+  startRound();
+}
+function startRound() {
+  S.round++;
+  const pool = poolIds();
+  let cand = pool.filter(i => !S.used.includes(i));
+  if (!cand.length) { S.used = []; pool.forEach(i => S.flip[i] = !S.flip[i]); cand = pool; }
+  const w = [];
+  cand.forEach(i => { w.push(i); if (S.set.level === 3 && PAIRS[i][2] === 3) w.push(i); });
+  const id = w[rnd(w.length)];
+  S.used.push(id);
+  const [a, b] = PAIRS[id];
+  const real = S.flip[id] ? b : a, fake = S.flip[id] ? a : b;
+  const ids = S.players.map((_, i) => i);
+  const others = shuffle([0,1,2,3,4,5].filter(x => x !== real && x !== fake)).slice(0, 2);
+  S.r = {pair:id, real, fake, bak:shuffle(ids).slice(0, nBakas()).sort((x,y) => x-y), opts:shuffle([real, fake, ...others]),
+    i:0, step:'pass', seen:false, hint:'', phase:'describe', order:shuffle(ids), turn:0, timerEnd:0, timerLen:0,
+    q:'', sug:0, obj:[], sdTried:[], votes:{}, vi:0, vstep:'pass', cands:null, revote:false, firstTie:null,
+    exposed:null, stage:'', guess:null, endedBy:null, delta:{}, best:null};
+  S.screen = 'reveal';
+}
+function add(i, p) { S.scores[i] += p; S.r.delta[i] = (S.r.delta[i] || 0) + p; }
+function startT(sec) { S.r.timerEnd = Date.now() + sec*1000; S.r.timerLen = sec; }
+const fmt = s => num(Math.floor(s/60)) + ':' + (s%60 < 10 ? '٠' : '') + num(s%60);
+
+function hintFor(i) {
+  const r = S.r, mine = r.bak.includes(i) ? r.fake : r.real;
+  const list = PROPS.concat(HINTX).filter(p => p[1][r.real] === '1' && p[1][r.fake] === '1').map(p => p[0]);
+  return list.length ? list[rnd(list.length)] : HINTX[0][0];
+}
+function suggest() {
+  const r = S.r;
+  let pool = QB.filter(q => S.set.level > 1 || !q[2]).map(q => q[1]);
+  if (r.sug > 0) pool.push(PAIRS[r.pair][3]);
+  pool = pool.filter(q => q !== r.q);
+  r.q = pool[rnd(pool.length)]; r.sug++;
+}
+function tally() {
+  const c = {};
+  Object.values(S.r.votes).forEach(v => c[v] = (c[v] || 0) + 1);
+  return c;
+}
+function finishVote() {
+  const r = S.r, c = tally(), max = Math.max(...Object.values(c));
+  const top = Object.keys(c).filter(k => c[k] === max).map(Number);
+  if (top.length === 1) r.exposed = top[0];
+  else if (!r.revote) { r.revote = true; r.firstTie = top; r.cands = top; r.lastVotes = r.votes; r.votes = {}; r.vi = 0; r.vstep = 'pass'; return; }
+  else r.exposed = null;
+  Object.entries(r.votes).forEach(([v, t]) => { v = +v; if (!r.bak.includes(v) && r.bak.includes(t)) add(v, 100); });
+  r.bak.forEach(b => { if (b !== r.exposed) add(b, 200); });
+  r.stage = 'tally'; S.screen = 'result';
+}
+
+/* ---------- screens ---------- */
+function home() {
+  const fan = [2,2,2,3,2].map((s, k) => `<div class="hc${k === 3 ? ' odd' : ''}">${SVG[SH[s].id]}${k === 3 ? '<b>؟</b>' : ''}</div>`).join('');
+  return `<div class="hero"><div class="fan">${fan}</div><p>أربعة يرون مربعاً، وواحد يرى معيناً ولا يعرف أنه البكّاس.</p></div>
+  <h1 class="big">بكّاس الأشكال</h1>
+  <p class="lead">لعبة جماعية لدرس الأشكال الرباعية في الصف التاسع. صِفوا أشكالكم واسألوا بعضكم، ثم صوّتوا: من رأى شكلاً مختلفاً؟ من ٣ إلى ١٠ لاعبين على هاتف واحد.</p>
+  <div class="acts"><button class="btn pri" data-a="nav" data-v="players">لعبة جديدة</button>
+  <div class="row"><button class="btn" data-a="nav" data-v="help">كيف ألعب</button><button class="btn" data-a="nav" data-v="lib">مكتبة الأشكال</button></div></div>`;
+}
+function help() {
+  return `<h1>كيف ألعب</h1><section class="panel"><ol class="steps">
+  <li><b>الكشف السري:</b> يمرّ الهاتف على الجميع. اضغط مطوّلاً لترى شكلك. الأغلبية ترى الشكل نفسه، والبكّاس يرى شكلاً يشبهه ولا يعرف أنه البكّاس.</li>
+  <li><b>جولة الوصف:</b> كل لاعب يذكر خاصية واحدة صحيحة عن شكله خلال الوقت. ممنوع ذكر اسم الشكل أو رسمه أو تكرار خاصية قيلت.</li>
+  <li><b>جولة الأسئلة:</b> التطبيق يحدد من يسأل من. زر «اقترح سؤالاً» يعطيك سؤالاً جاهزاً.</li>
+  <li><b>النقاش الحر</b> ثم <b>التصويت السري</b> بتمرير الهاتف. عند التعادل يُعاد التصويت مرة واحدة بين المتعادلين، فإن تعادلوا ثانية نجا البكّاس.</li>
+  <li><b>الكشف:</b> إن انكشف البكّاس يخمّن شكل الأغلبية من أربعة خيارات. ثم تُراجَع الاعتراضات، وتعرض شاشة الفرق ما يميز الشكلين.</li></ol>
+  <h3>النقاط</h3><ul class="pts">
+  <li>تصويت صحيح على البكّاس <em class="plus">+١٠٠</em></li><li>البكّاس لم ينكشف <em class="plus">+٢٠٠</em></li>
+  <li>البكّاس المنكشف خمّن الشكل <em class="plus">+١٠٠</em></li><li>«اكتشفت نفسي» صحيح <em class="plus">+٣٠٠</em></li>
+  <li>«اكتشفت نفسي» خاطئ <em class="minus">−١٠٠</em></li><li>اعتراض ثبت أنه خطأ رياضي: للمعترض <em class="plus">+٥٠</em></li>
+  <li>خاصية غير صحيحة: لقائلها <em class="minus">−٥٠</em></li><li>أفضل سؤال في الجولة <em class="plus">+٥٠</em></li></ul></section>
+  <div class="acts"><button class="btn pri" data-a="nav" data-v="players">لعبة جديدة</button></div>`;
+}
+function lib() {
+  return `<h1>مكتبة الأشكال</h1><p class="lead">الأشكال الستة بخصائصها كما في الكتاب.</p><div class="lib">${SH.map((s, i) =>
+    `<div class="libc">${card(i, s.n)}<div><h2>${s.n}</h2><ul>${PROPS.filter(p => p[1][i] === '1').map(p => `<li>${p[0]}</li>`).join('')}</ul></div></div>`).join('')}</div>`;
+}
+function players() {
+  const P = S.players;
+  return `<h1>اللاعبون</h1><p class="lead">من ٣ إلى ١٠ لاعبين. تُحفظ الأسماء على هذا الجهاز.</p>
+  <section class="panel"><div class="plist">${P.map((p, i) => `<div class="prow"><b>${num(i+1)}</b><input type="text" id="p${i}" data-p="${i}" value="${esc(p)}" placeholder="اسم اللاعب" maxlength="16" aria-label="اسم اللاعب ${i+1}">
+  <button class="del" data-a="delP" data-v="${i}" aria-label="حذف" ${P.length <= 3 ? 'disabled' : ''}>✕</button></div>`).join('')}</div>
+  ${P.length < 10 ? '<div class="acts"><button class="btn ghost" data-a="addP">إضافة لاعب</button></div>' : ''}
+  ${S.err ? `<p class="err">${esc(S.err)}</p>` : ''}</section>
+  <div class="acts"><button class="btn pri" data-a="toSet">التالي: الإعدادات</button></div>`;
+}
+const seg = (key, opts) => `<div class="seg">${opts.map(([v, l]) => `<button data-a="setv" data-v="${key}:${JSON.stringify(v)}" class="${S.set[key] === v ? 'on' : ''}" aria-pressed="${S.set[key] === v}">${l}</button>`).join('')}</div>`;
+function settings() {
+  const st = S.set, n = S.players.length, pool = poolIds();
+  const yn = [[true,'مفعّل'],[false,'متوقف']];
+  return `<h1>الإعدادات</h1>
+  <section class="panel">
+  <div class="set"><span class="lb">الأشكال المشاركة</span><div class="chips">${SH.map((s, i) => `<button class="chip${st.shapes.includes(i) ? ' on' : ''}" data-a="shape" data-v="${i}">${s.n}</button>`).join('')}</div>
+  <small>${pool.length ? `${num(pool.length)} من الأزواج متاحة بهذه الأشكال والمستوى.` : ''}</small>${pool.length ? '' : '<p class="err">لا يوجد زوج متاح. أضف أشكالاً أو ارفع المستوى.</p>'}</div>
+  <div class="set"><span class="lb">المستوى</span>${seg('level', LEVELS)}
+  <small>${['','أزواج سهلة، والأسئلة العددية ممنوعة.','أزواج سهلة ومتوسطة، والأسئلة العددية مسموحة بعد جولة الوصف.','كل الأزواج مع ترجيح الصعبة، وتُخفى رموز الرسم.'][st.level]}</small></div>
+  ${n >= 6 && n <= 8 ? `<div class="set"><span class="lb">عدد البكّاسين</span>${seg('two', [[false,'واحد'],[true,'اثنان']])}</div>`
+    : `<div class="set"><span class="lb">عدد البكّاسين</span><small>${n >= 9 ? 'اثنان: يريان الشكل نفسه ولا يعرف أحدهما الآخر.' : 'واحد، لأن عدد اللاعبين من ٣ إلى ٥.'}</small></div>`}
+  <div class="set"><span class="lb">عدد الجولات</span>${seg('rounds', [[3,'٣'],[5,'٥'],[7,'٧']])}</div>
+  <div class="set"><span class="lb">وقت الوصف لكل لاعب</span>${seg('timer', [[15,'١٥ ث'],[20,'٢٠ ث'],[30,'٣٠ ث']])}</div>
+  <div class="set"><span class="lb">دورات الأسئلة</span>${seg('qr', [[1,'دورة'],[2,'دورتان']])}</div>
+  <div class="set"><span class="lb">النقاش الحر</span>${seg('disc', [[1,'دقيقة'],[2,'دقيقتان'],[3,'٣ دقائق']])}</div>
+  <div class="set"><span class="lb">زر «اكتشفت نفسي»</span>${seg('sd', yn)}</div>
+  <div class="set"><span class="lb">بطاقة التلميح</span>${seg('hint', yn)}<small>مرة واحدة لكل لاعب في الجلسة، وتعرض خاصية صحيحة لا تكشف شيئاً.</small></div>
+  </section>
+  <div class="acts"><button class="btn pri" data-a="start" ${pool.length ? '' : 'disabled'}>ابدأ اللعب</button></div>`;
+}
+function reveal() {
+  const r = S.r, p = r.i;
+  if (r.step === 'pass') return `<section class="panel pass"><p class="kick">الكشف السري: ${num(p+1)} من ${num(S.players.length)}</p>
+    <p class="lead">أعطِ الهاتف لـ</p><div class="who">${nm(p)}</div>
+    <button class="btn pri" data-a="iam">أنا ${nm(p)}</button></section>`;
+  const mine = r.bak.includes(p) ? r.fake : r.real;
+  const canHint = S.set.hint && !S.hintUsed[p];
+  return `<p class="kick">${nm(p)}، هذا شكلك</p>
+  <div class="hold" id="hold" role="button" tabindex="0" aria-label="اضغط مطوّلاً لرؤية شكلك">
+  <div class="face">${SVG[SH[mine].id]}<b>${SH[mine].n}</b></div>
+  <div class="cover">اضغط مطوّلاً لترى شكلك<span>ارفع إصبعك فيختفي. لا تُرِه لأحد.</span></div></div>
+  ${r.hint ? `<div class="hint"><b>تلميح:</b> ${esc(r.hint)}</div>` : ''}
+  <div class="acts"><button class="btn pri" data-a="seen" ${r.seen ? '' : 'disabled'}>حفظت شكلي، مرّر الهاتف</button>
+  ${canHint && !r.hint ? '<button class="btn ghost" data-a="hint">بطاقة التلميح (مرة واحدة في الجلسة)</button>' : ''}</div>`;
+}
+function timer() { return `<div class="timer" data-tw><span data-timer dir="ltr"></span><i><b data-bar></b></i></div>`; }
+function play() {
+  const r = S.r, n = S.players.length;
+  let body = '', btns = '', cur = -1, done = 0;
+  if (r.phase === 'describe') {
+    cur = r.order[r.turn]; done = r.turn;
+    body = `<p class="kick">جولة الوصف: ${num(r.turn+1)} من ${num(n)}</p><h1>الدور على ${nm(cur)}</h1>
+    <p class="lead">اذكر خاصية واحدة صحيحة عن شكلك، دون اسمه أو رسمه، ولا تكرر خاصية قيلت.</p>${timer()}`;
+    btns = `<button class="btn pri" data-a="next">${r.turn < n-1 ? 'التالي' : 'إلى جولة الأسئلة'}</button>`;
+  } else if (r.phase === 'questions') {
+    const t = r.turn, tot = n*S.set.qr, a = r.order[t%n], b = r.order[(t+1)%n];
+    cur = a; done = t%n;
+    body = `<p class="kick">جولة الأسئلة: ${num(t+1)} من ${num(tot)}</p><h1>${nm(a)} يسأل ${nm(b)}</h1>
+    <p class="lead">سؤال واحد عن الشكل، والجواب صادق وقصير.${S.set.level === 1 ? ' الأسئلة العددية ممنوعة في هذا المستوى.' : ''}</p>
+    ${r.q ? `<div class="qcard">${esc(r.q)}</div>` : ''}`;
+    btns = `<button class="btn pri" data-a="next">${t < tot-1 ? 'التالي' : 'إلى النقاش الحر'}</button><button class="btn" data-a="sug">${r.q ? 'اقترح سؤالاً آخر' : 'اقترح سؤالاً'}</button>`;
+  } else {
+    body = `<p class="kick">النقاش الحر</p><h1>من وصفه مختلف قليلاً؟</h1><p class="lead">تناقشوا بحرية: راجعوا ما قاله كل لاعب، واسألوا من تشكّون فيه.</p>${timer()}`;
+    btns = `<button class="btn pri" data-a="toVote">إلى التصويت</button>`;
+    done = n;
+  }
+  const extra = `<div class="row"><button class="btn ghost" data-a="obj">اعتراض${r.obj.length ? ` (${num(r.obj.length)})` : ''}</button>${S.set.sd ? '<button class="btn warn" data-a="sd">اكتشفت نفسي</button>' : ''}</div>`;
+  const strip = r.order.map((p, k) => `<span class="${p === cur ? 'now' : k < done ? 'done' : ''}">${nm(p)}</span>`).join('');
+  return `<section class="panel">${body}</section><div class="acts">${btns}${extra}</div><div class="strip">${strip}</div>`;
+}
+function vote() {
+  const r = S.r, v = r.vi;
+  const head = r.revote ? `<p class="kick">إعادة التصويت بين ${r.firstTie.map(nm).join(' و')}</p>` : '<p class="kick">التصويت السري</p>';
+  if (r.vstep === 'pass') return `<section class="panel pass">${head}<p class="lead">صوت ${num(v+1)} من ${num(S.players.length)}. أعطِ الهاتف لـ</p>
+    <div class="who">${nm(v)}</div><button class="btn pri" data-a="viam">أنا ${nm(v)}</button></section>`;
+  const c = (r.cands || S.players.map((_, i) => i)).filter(i => i !== v);
+  return `${head}<h1>${nm(v)}، من البكّاس؟</h1><p class="lead">صوتك سري. لا يمكنك التصويت لنفسك.</p>
+  <div class="acts">${c.map(i => `<button class="btn" data-a="vote" data-v="${i}">${nm(i)}</button>`).join('')}</div>`;
+}
+function bars() {
+  const c = tally(), max = Math.max(1, ...Object.values(c));
+  const list = (S.r.cands || S.players.map((_, i) => i)).slice().sort((a, b) => (c[b] || 0) - (c[a] || 0));
+  return list.map(i => `<div class="vbar${i === S.r.exposed ? ' top' : ''}"><span>${nm(i)}</span><i><b style="width:${(c[i] || 0)/max*100}%"></b></i><span>${num(c[i] || 0)}</span></div>`).join('');
+}
+function points() {
+  const d = S.r.delta, ks = Object.keys(d).filter(k => d[k]).map(Number);
+  if (!ks.length) return '<p class="lead">لا نقاط في هذه الجولة حتى الآن.</p>';
+  return `<ul class="pts">${ks.map(k => `<li>${nm(k)}<em class="${d[k] > 0 ? 'plus' : 'minus'}">${signed(d[k])}</em></li>`).join('')}</ul>`;
+}
+function result() {
+  const r = S.r, ex = r.exposed;
+  const bakNames = r.bak.map(nm).join(' و');
+  if (r.stage === 'tally') {
+    const msg = ex === null ? 'تعادلت الأصوات مرتين، فنجا البكّاس.' : `أكثر الأصوات على ${nm(ex)}. هل هو البكّاس؟`;
+    return `<section class="panel"><p class="kick">نتيجة التصويت${r.revote ? ' بعد الإعادة' : ''}</p>${bars()}<p class="big-msg">${msg}</p></section>
+    <div class="acts"><button class="btn pri" data-a="rv">${ex === null ? 'اكشف البكّاس' : 'اكشف الحقيقة'}</button></div>`;
+  }
+  if (r.stage === 'gpass') return `<section class="panel pass"><p class="kick">انكشف البكّاس!</p><p class="lead">${nm(ex)} هو البكّاس. فرصته الأخيرة: يخمّن شكل الأغلبية. أعطِ الهاتف لـ</p>
+    <div class="who">${nm(ex)}</div><button class="btn pri" data-a="giam">أنا ${nm(ex)}</button></section>`;
+  if (r.stage === 'guess') return `<h1>${nm(ex)}، ما شكل الأغلبية؟</h1><p class="lead">التخمين الصحيح يعطيك +١٠٠.</p>
+    <div class="opts">${r.opts.map(o => `<button class="opt" data-a="gpick" data-v="${o}">${SVG[SH[o].id]}${SH[o].n}</button>`).join('')}</div>`;
+  let lead;
+  if (r.endedBy !== null) lead = `${nm(r.endedBy)} اكتشف أنه البكّاس وخمّن شكل الأغلبية: +٣٠٠، وانتهت الجولة.`;
+  else if (ex === null) lead = `نجا البكّاس ${bakNames} بعد تعادل الأصوات.`;
+  else if (!r.bak.includes(ex)) lead = `${nm(ex)} لم يكن البكّاس! البكّاس الحقيقي ${bakNames}.`;
+  else lead = `انكشف ${nm(ex)}، و${r.guess === r.real ? 'خمّن شكل الأغلبية صحيحاً' : `خمّن «${SH[r.guess].n}» وهو خطأ`}.${r.bak.length > 1 ? ` والبكّاسان: ${bakNames}.` : ''}`;
+  const pending = r.obj.some(o => !o.v);
+  return `<section class="panel"><p class="kick">كشف الجولة ${num(S.round)}</p><h1>البكّاس: ${bakNames}</h1><p class="lead">${lead}</p>
+  <div class="duo">${card(r.real, SH[r.real].n, 'شكل الأغلبية')}${card(r.fake, SH[r.fake].n, 'شكل البكّاس')}</div>
+  <h3>نقاط الجولة</h3>${points()}</section>
+  <div class="acts">${pending ? `<button class="btn pri" data-a="nav" data-v="review">مراجعة الاعتراضات (${num(r.obj.length)})</button>` : '<button class="btn pri" data-a="nav" data-v="diff">ما الفرق بين الشكلين؟</button>'}</div>`;
+}
+function review() {
+  const r = S.r, left = r.obj.filter(o => !o.v).length;
+  return `<h1>مراجعة الاعتراضات</h1><p class="lead">يحكم المعلم، أو يصوّت اللاعبون برفع الأيدي: هل كانت الخاصية خطأً رياضياً؟</p>
+  ${r.obj.map((o, k) => `<div class="obj"><b>${nm(o.by)}</b> اعترض على <b>${nm(o.on)}</b>${o.text ? `: «${esc(o.text)}»` : ''}
+  ${o.v ? `<p class="verdict">${o.v === 'math' ? `خطأ رياضي: ${nm(o.by)} +٥٠، ${nm(o.on)} −٥٠` : 'اختلاف فقط، بلا نقاط'}</p>`
+    : `<div class="row"><button class="btn warn" data-a="judge" data-v="${k}:math">خطأ رياضي</button><button class="btn" data-a="judge" data-v="${k}:diff">اختلاف فقط</button></div>`}</div>`).join('')}
+  <div class="acts"><button class="btn pri" data-a="nav" data-v="diff" ${left ? 'disabled' : ''}>ما الفرق بين الشكلين؟</button></div>`;
+}
+function diff() {
+  const r = S.r, a = r.real, b = r.fake;
+  const rows = PROPS.map(p => { const x = p[1][a] === '1', y = p[1][b] === '1';
+    return `<tr class="${x !== y ? 'dif' : ''}"><td>${p[0]}</td><td class="m ${x ? 'y' : 'n'}">${x ? '✓' : '✗'}</td><td class="m ${y ? 'y' : 'n'}">${y ? '✓' : '✗'}</td></tr>`; }).join('');
+  return `<h1>الفرق بين الشكلين</h1><div class="duo">${card(a, SH[a].n, 'شكل الأغلبية')}${card(b, SH[b].n, 'شكل البكّاس')}</div>
+  <div class="scroll"><table><thead><tr><th>الخاصية</th><th>${SH[a].n}</th><th>${SH[b].n}</th></tr></thead><tbody>${rows}</tbody></table></div>
+  <p class="lead" style="margin-top:8px">الصفوف المظللة هي الخصائص التي تفرّق بينهما. سؤال كاشف: «${PAIRS[r.pair][3]}»</p>
+  <div class="sum">${PAIRS[r.pair][4]}</div>
+  <div class="acts"><button class="btn pri" data-a="nav" data-v="scores">النقاط</button></div>`;
+}
+function board(final) {
+  const r = S.r, ord = S.players.map((_, i) => i).sort((x, y) => S.scores[y] - S.scores[x]);
+  return `<ol class="board">${ord.map((i, k) => `<li><span class="n">${num(k+1)}</span><b>${nm(i)}</b>${!final && r && r.delta[i] ? `<span class="d">${signed(r.delta[i])}</span>` : '<span></span>'}<span class="s">${num(S.scores[i])}</span></li>`).join('')}</ol>`;
+}
+function scores() {
+  const r = S.r, last = S.round >= S.set.rounds;
+  return `<h1>النقاط بعد الجولة ${num(S.round)}</h1>
+  <section class="panel"><span class="lb"><b>أفضل سؤال في الجولة</b> (+٥٠، باختيار اللاعبين)</span>
+  ${r.best === null ? `<div class="chips" style="margin-top:8px">${S.players.map((p, i) => `<button class="chip" data-a="best" data-v="${i}">${nm(i)}</button>`).join('')}<button class="chip" data-a="best" data-v="-1">لا أحد</button></div>`
+    : `<p class="verdict">${r.best >= 0 ? `${nm(r.best)} +٥٠` : 'لم يُختر أحد'}</p>`}</section>
+  <h3>الترتيب</h3>${board(false)}
+  <div class="acts"><button class="btn pri" data-a="${last ? 'final' : 'nextR'}">${last ? 'النتيجة النهائية' : `الجولة ${num(S.round+1)}`}</button></div>`;
+}
+function final() {
+  const max = Math.max(...S.scores), win = S.players.map((_, i) => i).filter(i => S.scores[i] === max);
+  return `<div class="hero"><div class="fan">${[0,1,2,3,5].map(s => `<div class="hc">${SVG[SH[s].id]}</div>`).join('')}</div></div>
+  <p class="kick" style="margin-top:16px">انتهت الجلسة بعد ${num(S.round)} جولات</p><h1 class="big">${win.length > 1 ? 'تعادل: ' : 'الفائز: '}${win.map(nm).join(' و')}</h1>
+  ${board(true)}
+  <div class="acts"><button class="btn pri" data-a="again">جلسة جديدة بنفس اللاعبين</button><button class="btn" data-a="toHome">الرئيسية</button></div>`;
+}
+
+/* ---------- modals ---------- */
+function modal() {
+  const m = S.modal; if (!m) return '';
+  const r = S.r, P = S.players.map((_, i) => i);
+  let h = '';
+  if (m.t === 'quit') h = `<h2>إنهاء الجلسة؟</h2><p class="lead">ستضيع نقاط هذه الجلسة.</p><div class="acts"><button class="btn warn" data-a="toHome">نعم، أنهِ الجلسة</button><button class="btn" data-a="close">متابعة اللعب</button></div>`;
+  if (m.t === 'obj') h = `<h2>تسجيل اعتراض</h2><p class="lead">يُراجَع بعد كشف البكّاس، فلا يكشف شيئاً الآن.</p>
+    <h3>من يعترض؟</h3><div class="chips">${P.map(i => `<button class="chip${m.by === i ? ' on' : ''}" data-a="oby" data-v="${i}">${nm(i)}</button>`).join('')}</div>
+    <h3>على من؟</h3><div class="chips">${P.filter(i => i !== m.by).map(i => `<button class="chip${m.on === i ? ' on' : ''}" data-a="oon" data-v="${i}">${nm(i)}</button>`).join('')}</div>
+    <h3><label for="objText">الخاصية المعترض عليها (اختياري)</label></h3><input type="text" id="objText" maxlength="80" value="${esc(m.text || '')}">
+    <div class="acts"><button class="btn pri" data-a="osave" ${m.by == null || m.on == null || m.by === m.on ? 'disabled' : ''}>حفظ الاعتراض</button><button class="btn" data-a="close">إلغاء</button></div>`;
+  if (m.t === 'sd') {
+    if (m.step === 'who') h = `<h2>اكتشفت نفسي</h2><p class="lead">من يظن أنه البكّاس؟ التخمين الصحيح +٣٠٠ وينهي الجولة، والخاطئ −١٠٠.</p>
+      <div class="chips">${P.filter(i => !r.sdTried.includes(i)).map(i => `<button class="chip" data-a="sdwho" data-v="${i}">${nm(i)}</button>`).join('')}</div>
+      <div class="acts"><button class="btn" data-a="close">إلغاء</button></div>`;
+    if (m.step === 'pick') h = `<h2>${nm(m.who)}، ما شكل الأغلبية؟</h2><p class="lead">اختر بعيداً عن أعين الآخرين.</p>
+      <div class="opts">${r.opts.map(o => `<button class="opt" data-a="sdpick" data-v="${o}">${SVG[SH[o].id]}${SH[o].n}</button>`).join('')}</div>
+      <div class="acts"><button class="btn" data-a="close">إلغاء</button></div>`;
+    if (m.step === 'done') h = `<h2>تخمين غير صحيح</h2><p class="lead">خُصمت ١٠٠ نقطة من ${nm(m.who)}، ويستمر اللعب.</p><div class="acts"><button class="btn pri" data-a="close">متابعة</button></div>`;
+  }
+  return `<div class="modal"><div class="sheet" role="dialog" aria-modal="true">${h}</div></div>`;
+}
+
+/* ---------- actions ---------- */
+function act(a, v) {
+  const r = S.r, n = S.players.length;
+  S.err = '';
+  switch (a) {
+    case 'nav': S.screen = v; if (v === 'diff' || v === 'scores') S.r.timerEnd = 0; break;
+    case 'brand': if (r && GAME.includes(S.screen)) S.modal = {t:'quit'}; else S.screen = 'home'; break;
+    case 'toHome': S.r = null; S.modal = null; S.screen = 'home'; break;
+    case 'close': S.modal = null; break;
+    case 'addP': if (n < 10) S.players.push(''); break;
+    case 'delP': if (n > 3) S.players.splice(+v, 1); break;
+    case 'toSet': {
+      const P = S.players.map(p => p.trim());
+      if (P.some(p => !p)) { S.err = 'اكتب اسم كل لاعب أو احذف الخانة الفارغة.'; break; }
+      if (new Set(P).size !== P.length) { S.err = 'لا يتكرر الاسم نفسه لاعبين اثنين.'; break; }
+      S.players = P; store.set('bk.players', P); S.screen = 'settings'; break;
+    }
+    case 'setv': { const [k, val] = v.split(':'); S.set[k] = JSON.parse(val); if (k === 'level') S.set.sd = S.set.level > 1; store.set('bk.set', S.set); break; }
+    case 'shape': { const i = +v, sh = S.set.shapes; S.set.shapes = sh.includes(i) ? sh.filter(x => x !== i) : sh.concat(i).sort(); store.set('bk.set', S.set); break; }
+    case 'start': case 'again': if (poolIds().length) newSession(); else S.screen = 'settings'; break;
+    case 'iam': r.step = 'secret'; r.seen = false; r.hint = ''; break;
+    case 'hint': r.hint = hintFor(r.i); S.hintUsed[r.i] = true; break;
+    case 'seen':
+      if (r.i < n-1) { r.i++; r.step = 'pass'; }
+      else { S.screen = 'play'; r.phase = 'describe'; r.turn = 0; startT(S.set.timer); }
+      break;
+    case 'next':
+      if (r.phase === 'describe') { if (r.turn < n-1) { r.turn++; startT(S.set.timer); } else { r.phase = 'questions'; r.turn = 0; r.q = ''; r.sug = 0; r.timerEnd = 0; } }
+      else if (r.phase === 'questions') { if (r.turn < n*S.set.qr-1) { r.turn++; r.q = ''; } else { r.phase = 'discuss'; startT(S.set.disc*60); } }
+      break;
+    case 'sug': suggest(); break;
+    case 'obj': {
+      const def = r.phase === 'describe' ? r.order[r.turn] : r.phase === 'questions' ? r.order[(r.turn+1)%n] : null;
+      S.modal = {t:'obj', by:null, on:def, text:''}; break;
+    }
+    case 'oby': S.modal.by = +v; if (S.modal.on === +v) S.modal.on = null; break;
+    case 'oon': S.modal.on = +v; break;
+    case 'osave': r.obj.push({by:S.modal.by, on:S.modal.on, text:(S.modal.text || '').trim(), v:null}); S.modal = null; break;
+    case 'sd': S.modal = {t:'sd', step:'who'}; break;
+    case 'sdwho': S.modal.who = +v; S.modal.step = 'pick'; break;
+    case 'sdpick': {
+      const w = S.modal.who;
+      if (r.bak.includes(w) && +v === r.real) { add(w, 300); r.endedBy = w; r.stage = 'all'; r.timerEnd = 0; S.modal = null; S.screen = 'result'; }
+      else { add(w, -100); r.sdTried.push(w); S.modal.step = 'done'; }
+      break;
+    }
+    case 'toVote': S.screen = 'vote'; r.vi = 0; r.vstep = 'pass'; r.votes = {}; r.timerEnd = 0; break;
+    case 'viam': r.vstep = 'ballot'; break;
+    case 'vote':
+      r.votes[r.vi] = +v;
+      if (r.vi < n-1) { r.vi++; r.vstep = 'pass'; } else finishVote();
+      break;
+    case 'rv': r.stage = r.exposed !== null && r.bak.includes(r.exposed) ? 'gpass' : 'all'; break;
+    case 'giam': r.stage = 'guess'; break;
+    case 'gpick': r.guess = +v; if (+v === r.real) add(r.exposed, 100); r.stage = 'all'; break;
+    case 'judge': {
+      const [k, how] = v.split(':'), o = r.obj[+k];
+      if (!o.v) { o.v = how; if (how === 'math') { add(o.by, 50); add(o.on, -50); } }
+      break;
+    }
+    case 'best': if (r.best === null) { r.best = +v; if (+v >= 0) add(+v, 50); } break;
+    case 'nextR': startRound(); break;
+    case 'final': S.screen = 'final'; break;
+  }
+}
+
+/* ---------- render & events ---------- */
+function render() {
+  const inGame = S.r && GAME.includes(S.screen);
+  const views = {home, help, lib, players, settings, reveal, play, vote, result, review, diff, scores, final};
+  const hide = S.set.level === 3 && ['reveal','play','vote','result'].includes(S.screen);
+  app.innerHTML = `<header class="top"><button class="brand" data-a="brand">بكّاس الأشكال</button>
+    ${inGame ? `<span class="rd">الجولة ${num(S.round)} من ${num(S.set.rounds)}</span><button class="x" data-a="brand">خروج</button>` : ''}</header>
+    <main class="${hide ? 'nomarks' : ''}">${(views[S.screen] || home)()}</main>${modal()}`;
+  tick();
+}
+function tick() {
+  const el = app.querySelector('[data-timer]'); if (!el || !S.r) return;
+  const left = Math.max(0, S.r.timerEnd - Date.now());
+  el.textContent = left > 0 ? fmt(Math.ceil(left/1000)) : 'انتهى الوقت';
+  app.querySelector('[data-tw]').classList.toggle('out', !left);
+  app.querySelector('[data-bar]').style.width = (S.r.timerLen ? left/(S.r.timerLen*1000)*100 : 0) + '%';
+}
+setInterval(tick, 250);
+document.addEventListener('click', e => {
+  const el = e.target.closest('[data-a]'); if (!el || el.disabled) return;
+  act(el.dataset.a, el.dataset.v); render();
+  if (!S.modal) window.scrollTo(0, 0);
+});
+document.addEventListener('input', e => {
+  const t = e.target;
+  if (t.dataset.p !== undefined) S.players[+t.dataset.p] = t.value;
+  if (t.id === 'objText' && S.modal) S.modal.text = t.value;
+});
+const showHold = on => {
+  const h = document.getElementById('hold'); if (!h) return;
+  h.classList.toggle('show', on);
+  if (on && !S.r.seen) { S.r.seen = true; const b = app.querySelector('[data-a=seen]'); if (b) b.disabled = false; }
+};
+document.addEventListener('pointerdown', e => { if (e.target.closest('#hold')) { e.preventDefault(); showHold(true); } });
+['pointerup','pointercancel'].forEach(t => document.addEventListener(t, () => showHold(false)));
+document.addEventListener('keydown', e => { if (e.target.id === 'hold' && (e.key === ' ' || e.key === 'Enter')) { e.preventDefault(); showHold(true); } });
+document.addEventListener('keyup', e => { if (e.target.id === 'hold') showHold(false); });
+document.addEventListener('contextmenu', e => { if (e.target.closest('#hold')) e.preventDefault(); });
+
+window.claude?.hot?.snapshot?.(() => S);
+const boot = d => { S = d && d.screen ? d : fresh(); render(); };
+window.claude?.hot?.ready ? window.claude.hot.ready(boot) : boot(window.claude?.hot?.data ?? {});
+}
+</script>
