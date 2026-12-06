@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600" role="img" aria-label="المستطيل" font-family="Tajawal, 'Noto Naskh Arabic', Arial, sans-serif">
+  <title>المستطيل</title>
+  <!-- الرموز: يخفيها التطبيق في المستوى المتقدم (.marks) -->
+  <g class="marks">
+    <line x1="500.0" y1="175.0" x2="100.0" y2="425.0" stroke="#d6336c" stroke-width="2.5" stroke-linecap="round"/>
+    <line x1="100.0" y1="175.0" x2="500.0" y2="425.0" stroke="#0c8599" stroke-width="2.5" stroke-linecap="round"/>
+    <line x1="396.3" y1="231.6" x2="403.7" y2="243.4" stroke="#d6336c" stroke-width="3" stroke-linecap="round"/>
+    <line x1="196.3" y1="356.6" x2="203.7" y2="368.4" stroke="#d6336c" stroke-width="3" stroke-linecap="round"/>
+    <line x1="196.3" y1="243.4" x2="203.7" y2="231.6" stroke="#0c8599" stroke-width="3" stroke-linecap="round"/>
+    <line x1="396.3" y1="368.4" x2="403.7" y2="356.6" stroke="#0c8599" stroke-width="3" stroke-linecap="round"/>
+    <line x1="388.0" y1="175.0" x2="376.1" y2="167.6" stroke="#1971c2" stroke-width="3" stroke-linecap="round"/>
+    <line x1="388.0" y1="175.0" x2="376.1" y2="182.4" stroke="#1971c2" stroke-width="3" stroke-linecap="round"/>
+    <line x1="388.0" y1="425.0" x2="376.1" y2="417.6" stroke="#1971c2" stroke-width="3" stroke-linecap="round"/>
+    <line x1="388.0" y1="425.0" x2="376.1" y2="432.4" stroke="#1971c2" stroke-width="3" stroke-linecap="round"/>
+    <line x1="100.0" y1="245.0" x2="92.6" y2="256.9" stroke="#1971c2" stroke-width="3" stroke-linecap="round"/>
+    <line x1="100.0" y1="245.0" x2="107.4" y2="256.9" stroke="#1971c2" stroke-width="3" stroke-linecap="round"/>
+    <line x1="100.0" y1="235.0" x2="92.6" y2="246.9" stroke="#1971c2" stroke-width="3" stroke-linecap="round"/>
+    <line x1="100.0" y1="235.0" x2="107.4" y2="246.9" stroke="#1971c2" stroke-width="3" stroke-linecap="round"/>
+    <line x1="500.0" y1="245.0" x2="492.6" y2="256.9" stroke="#1971c2" stroke-width="3" stroke-linecap="round"/>
+    <line x1="500.0" y1="245.0" x2="507.4" y2="256.9" stroke="#1971c2" stroke-width="3" stroke-linecap="round"/>
+    <line x1="500.0" y1="235.0" x2="492.6" y2="246.9" stroke="#1971c2" stroke-width="3" stroke-linecap="round"/>
+    <line x1="500.0" y1="235.0" x2="507.4" y2="246.9" stroke="#1971c2" stroke-width="3" stroke-linecap="round"/>
+    <line x1="260.0" y1="184.0" x2="260.0" y2="166.0" stroke="#e03131" stroke-width="3" stroke-linecap="round"/>
+    <line x1="260.0" y1="434.0" x2="260.0" y2="416.0" stroke="#e03131" stroke-width="3" stroke-linecap="round"/>
+    <line x1="109.0" y1="329.0" x2="91.0" y2="329.0" stroke="#7048e8" stroke-width="3" stroke-linecap="round"/>
+    <line x1="109.0" y1="321.0" x2="91.0" y2="321.0" stroke="#7048e8" stroke-width="3" stroke-linecap="round"/>
+    <line x1="509.0" y1="329.0" x2="491.0" y2="329.0" stroke="#7048e8" stroke-width="3" stroke-linecap="round"/>
+    <line x1="509.0" y1="321.0" x2="491.0" y2="321.0" stroke="#7048e8" stroke-width="3" stroke-linecap="round"/>
+    <polyline points="478.0,175.0 478.0,197.0 500.0,197.0" fill="none" stroke="#212529" stroke-width="2.5"/>
+    <polyline points="122.0,175.0 122.0,197.0 100.0,197.0" fill="none" stroke="#212529" stroke-width="2.5"/>
+    <polyline points="100.0,403.0 122.0,403.0 122.0,425.0" fill="none" stroke="#212529" stroke-width="2.5"/>
+    <polyline points="500.0,403.0 478.0,403.0 478.0,425.0" fill="none" stroke="#212529" stroke-width="2.5"/>
+  </g>
+  <g class="shape">
+    <polygon points="500.0,175.0 100.0,175.0 100.0,425.0 500.0,425.0" fill="none" stroke="#212529" stroke-width="4" stroke-linejoin="round"/>
+    <text x="525.4" y="159.1" text-anchor="middle" dominant-baseline="central" font-size="32" font-weight="700" fill="#212529">أ</text>
+    <text x="74.6" y="159.1" text-anchor="middle" dominant-baseline="central" font-size="32" font-weight="700" fill="#212529">ب</text>
+    <text x="74.6" y="440.9" text-anchor="middle" dominant-baseline="central" font-size="32" font-weight="700" fill="#212529">ج</text>
+    <text x="525.4" y="440.9" text-anchor="middle" dominant-baseline="central" font-size="32" font-weight="700" fill="#212529">د</text>
+  </g>
+</svg>

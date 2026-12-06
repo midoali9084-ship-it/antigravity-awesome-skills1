@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600" role="img" aria-label="المربع" font-family="Tajawal, 'Noto Naskh Arabic', Arial, sans-serif">
+  <title>المربع</title>
+  <!-- الرموز: يخفيها التطبيق في المستوى المتقدم (.marks) -->
+  <g class="marks">
+    <line x1="470.0" y1="130.0" x2="130.0" y2="470.0" stroke="#d6336c" stroke-width="2.5" stroke-linecap="round"/>
+    <line x1="130.0" y1="130.0" x2="470.0" y2="470.0" stroke="#0c8599" stroke-width="2.5" stroke-linecap="round"/>
+    <line x1="380.1" y1="210.1" x2="389.9" y2="219.9" stroke="#d6336c" stroke-width="3" stroke-linecap="round"/>
+    <line x1="210.1" y1="380.1" x2="219.9" y2="389.9" stroke="#d6336c" stroke-width="3" stroke-linecap="round"/>
+    <line x1="210.1" y1="219.9" x2="219.9" y2="210.1" stroke="#0c8599" stroke-width="3" stroke-linecap="round"/>
+    <line x1="380.1" y1="389.9" x2="389.9" y2="380.1" stroke="#0c8599" stroke-width="3" stroke-linecap="round"/>
+    <polyline points="312.7,287.3 300.0,274.5 287.3,287.3" fill="none" stroke="#212529" stroke-width="2.5"/>
+    <line x1="374.8" y1="130.0" x2="362.9" y2="122.6" stroke="#1971c2" stroke-width="3" stroke-linecap="round"/>
+    <line x1="374.8" y1="130.0" x2="362.9" y2="137.4" stroke="#1971c2" stroke-width="3" stroke-linecap="round"/>
+    <line x1="374.8" y1="470.0" x2="362.9" y2="462.6" stroke="#1971c2" stroke-width="3" stroke-linecap="round"/>
+    <line x1="374.8" y1="470.0" x2="362.9" y2="477.4" stroke="#1971c2" stroke-width="3" stroke-linecap="round"/>
+    <line x1="130.0" y1="225.2" x2="122.6" y2="237.1" stroke="#1971c2" stroke-width="3" stroke-linecap="round"/>
+    <line x1="130.0" y1="225.2" x2="137.4" y2="237.1" stroke="#1971c2" stroke-width="3" stroke-linecap="round"/>
+    <line x1="130.0" y1="215.2" x2="122.6" y2="227.1" stroke="#1971c2" stroke-width="3" stroke-linecap="round"/>
+    <line x1="130.0" y1="215.2" x2="137.4" y2="227.1" stroke="#1971c2" stroke-width="3" stroke-linecap="round"/>
+    <line x1="470.0" y1="225.2" x2="462.6" y2="237.1" stroke="#1971c2" stroke-width="3" stroke-linecap="round"/>
+    <line x1="470.0" y1="225.2" x2="477.4" y2="237.1" stroke="#1971c2" stroke-width="3" stroke-linecap="round"/>
+    <line x1="470.0" y1="215.2" x2="462.6" y2="227.1" stroke="#1971c2" stroke-width="3" stroke-linecap="round"/>
+    <line x1="470.0" y1="215.2" x2="477.4" y2="227.1" stroke="#1971c2" stroke-width="3" stroke-linecap="round"/>
+    <line x1="266.0" y1="139.0" x2="266.0" y2="121.0" stroke="#e03131" stroke-width="3" stroke-linecap="round"/>
+    <line x1="266.0" y1="479.0" x2="266.0" y2="461.0" stroke="#e03131" stroke-width="3" stroke-linecap="round"/>
+    <line x1="139.0" y1="334.0" x2="121.0" y2="334.0" stroke="#e03131" stroke-width="3" stroke-linecap="round"/>
+    <line x1="479.0" y1="334.0" x2="461.0" y2="334.0" stroke="#e03131" stroke-width="3" stroke-linecap="round"/>
+    <polyline points="448.0,130.0 448.0,152.0 470.0,152.0" fill="none" stroke="#212529" stroke-width="2.5"/>
+    <polyline points="152.0,130.0 152.0,152.0 130.0,152.0" fill="none" stroke="#212529" stroke-width="2.5"/>
+    <polyline points="130.0,448.0 152.0,448.0 152.0,470.0" fill="none" stroke="#212529" stroke-width="2.5"/>
+    <polyline points="470.0,448.0 448.0,448.0 448.0,470.0" fill="none" stroke="#212529" stroke-width="2.5"/>
+  </g>
+  <g class="shape">
+    <polygon points="470.0,130.0 130.0,130.0 130.0,470.0 470.0,470.0" fill="none" stroke="#212529" stroke-width="4" stroke-linejoin="round"/>
+    <text x="491.2" y="108.8" text-anchor="middle" dominant-baseline="central" font-size="32" font-weight="700" fill="#212529">أ</text>
+    <text x="108.8" y="108.8" text-anchor="middle" dominant-baseline="central" font-size="32" font-weight="700" fill="#212529">ب</text>
+    <text x="108.8" y="491.2" text-anchor="middle" dominant-baseline="central" font-size="32" font-weight="700" fill="#212529">ج</text>
+    <text x="491.2" y="491.2" text-anchor="middle" dominant-baseline="central" font-size="32" font-weight="700" fill="#212529">د</text>
+  </g>
+</svg>

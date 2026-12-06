@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600" role="img" aria-label="متوازي الأضلاع" font-family="Tajawal, 'Noto Naskh Arabic', Arial, sans-serif">
+  <title>متوازي الأضلاع</title>
+  <!-- الرموز: يخفيها التطبيق في المستوى المتقدم (.marks) -->
+  <g class="marks">
+    <line x1="527.5" y1="198.0" x2="72.5" y2="402.0" stroke="#d6336c" stroke-width="2.5" stroke-linecap="round"/>
+    <line x1="167.5" y1="198.0" x2="432.5" y2="402.0" stroke="#0c8599" stroke-width="2.5" stroke-linecap="round"/>
+    <line x1="410.9" y1="242.6" x2="416.6" y2="255.4" stroke="#d6336c" stroke-width="3" stroke-linecap="round"/>
+    <line x1="183.4" y1="344.6" x2="189.1" y2="357.4" stroke="#d6336c" stroke-width="3" stroke-linecap="round"/>
+    <line x1="226.7" y1="252.4" x2="235.3" y2="241.3" stroke="#0c8599" stroke-width="3" stroke-linecap="round"/>
+    <line x1="232.3" y1="256.7" x2="240.8" y2="245.6" stroke="#0c8599" stroke-width="3" stroke-linecap="round"/>
+    <line x1="359.2" y1="354.4" x2="367.7" y2="343.3" stroke="#0c8599" stroke-width="3" stroke-linecap="round"/>
+    <line x1="364.7" y1="358.7" x2="373.3" y2="347.6" stroke="#0c8599" stroke-width="3" stroke-linecap="round"/>
+    <line x1="426.7" y1="198.0" x2="414.9" y2="190.6" stroke="#1971c2" stroke-width="3" stroke-linecap="round"/>
+    <line x1="426.7" y1="198.0" x2="414.9" y2="205.5" stroke="#1971c2" stroke-width="3" stroke-linecap="round"/>
+    <line x1="331.7" y1="402.0" x2="319.8" y2="394.5" stroke="#1971c2" stroke-width="3" stroke-linecap="round"/>
+    <line x1="331.7" y1="402.0" x2="319.8" y2="409.4" stroke="#1971c2" stroke-width="3" stroke-linecap="round"/>
+    <line x1="140.9" y1="255.1" x2="129.2" y2="262.8" stroke="#1971c2" stroke-width="3" stroke-linecap="round"/>
+    <line x1="140.9" y1="255.1" x2="142.6" y2="269.0" stroke="#1971c2" stroke-width="3" stroke-linecap="round"/>
+    <line x1="145.1" y1="246.1" x2="133.4" y2="253.7" stroke="#1971c2" stroke-width="3" stroke-linecap="round"/>
+    <line x1="145.1" y1="246.1" x2="146.9" y2="260.0" stroke="#1971c2" stroke-width="3" stroke-linecap="round"/>
+    <line x1="500.9" y1="255.1" x2="489.2" y2="262.8" stroke="#1971c2" stroke-width="3" stroke-linecap="round"/>
+    <line x1="500.9" y1="255.1" x2="502.6" y2="269.0" stroke="#1971c2" stroke-width="3" stroke-linecap="round"/>
+    <line x1="505.1" y1="246.1" x2="493.4" y2="253.7" stroke="#1971c2" stroke-width="3" stroke-linecap="round"/>
+    <line x1="505.1" y1="246.1" x2="506.9" y2="260.0" stroke="#1971c2" stroke-width="3" stroke-linecap="round"/>
+    <line x1="311.5" y1="207.0" x2="311.5" y2="189.0" stroke="#e03131" stroke-width="3" stroke-linecap="round"/>
+    <line x1="216.5" y1="411.0" x2="216.5" y2="393.0" stroke="#e03131" stroke-width="3" stroke-linecap="round"/>
+    <line x1="117.0" y1="327.8" x2="100.6" y2="320.2" stroke="#7048e8" stroke-width="3" stroke-linecap="round"/>
+    <line x1="120.3" y1="320.6" x2="104.0" y2="313.0" stroke="#7048e8" stroke-width="3" stroke-linecap="round"/>
+    <line x1="477.0" y1="327.8" x2="460.6" y2="320.2" stroke="#7048e8" stroke-width="3" stroke-linecap="round"/>
+    <line x1="480.3" y1="320.6" x2="464.0" y2="313.0" stroke="#7048e8" stroke-width="3" stroke-linecap="round"/>
+    <polyline points="491.5,198.0 491.6,199.7 491.7,201.4 491.9,203.1 492.2,204.8 492.5,206.5 493.0,208.1 493.5,209.7 494.1,211.3 494.8,212.9 495.5,214.4 496.3,215.9 497.2,217.4 498.1,218.8 499.1,220.2 500.2,221.5 501.4,222.7 502.6,224.0 503.8,225.1 505.1,226.2 506.5,227.2 507.9,228.2 509.3,229.1 510.8,229.9 512.3,230.7" fill="none" stroke="#f08c00" stroke-width="3" stroke-linecap="round"/>
+    <polyline points="87.7,369.3 89.2,370.1 90.7,370.9 92.1,371.8 93.5,372.8 94.9,373.8 96.2,374.9 97.4,376.0 98.6,377.3 99.8,378.5 100.9,379.8 101.9,381.2 102.8,382.6 103.7,384.1 104.5,385.6 105.2,387.1 105.9,388.7 106.5,390.3 107.0,391.9 107.5,393.5 107.8,395.2 108.1,396.9 108.3,398.6 108.4,400.3 108.5,402.0" fill="none" stroke="#f08c00" stroke-width="3" stroke-linecap="round"/>
+    <polyline points="203.5,198.0 203.4,201.0 203.0,204.0 202.4,207.0 201.5,209.9 200.4,212.7 199.1,215.4 197.5,217.9 195.8,220.4 193.8,222.6 191.7,224.8 189.4,226.7 186.9,228.4 184.3,229.9 181.6,231.2 178.7,232.3 175.8,233.1 172.9,233.6 169.9,234.0 166.9,234.0 163.9,233.9 160.9,233.4 158.0,232.7 155.1,231.8 152.3,230.7" fill="none" stroke="#2f9e44" stroke-width="3" stroke-linecap="round"/>
+    <polyline points="212.5,198.0 212.4,201.8 211.9,205.5 211.1,209.2 210.1,212.8 208.7,216.3 207.0,219.7 205.1,222.9 202.8,226.0 200.4,228.8 197.7,231.4 194.8,233.8 191.7,236.0 188.5,237.9 185.1,239.5 181.5,240.8 177.9,241.8 174.2,242.5 170.5,242.9 166.7,243.0 163.0,242.8 159.2,242.3 155.6,241.4 152.0,240.3 148.5,238.8" fill="none" stroke="#2f9e44" stroke-width="3" stroke-linecap="round"/>
+    <polyline points="447.7,369.3 444.9,368.2 442.0,367.3 439.1,366.6 436.1,366.1 433.1,366.0 430.1,366.0 427.1,366.4 424.2,366.9 421.3,367.7 418.4,368.8 415.7,370.1 413.1,371.6 410.6,373.3 408.3,375.2 406.2,377.4 404.2,379.6 402.5,382.1 400.9,384.6 399.6,387.3 398.5,390.1 397.6,393.0 397.0,396.0 396.6,399.0 396.5,402.0" fill="none" stroke="#2f9e44" stroke-width="3" stroke-linecap="round"/>
+    <polyline points="451.5,361.2 448.0,359.7 444.4,358.6 440.8,357.7 437.0,357.2 433.3,357.0 429.5,357.1 425.8,357.5 422.1,358.2 418.5,359.2 414.9,360.5 411.5,362.1 408.3,364.0 405.2,366.2 402.3,368.6 399.6,371.2 397.2,374.0 394.9,377.1 393.0,380.3 391.3,383.7 389.9,387.2 388.9,390.8 388.1,394.5 387.6,398.2 387.5,402.0" fill="none" stroke="#2f9e44" stroke-width="3" stroke-linecap="round"/>
+  </g>
+  <g class="shape">
+    <polygon points="527.5,198.0 167.5,198.0 72.5,402.0 432.5,402.0" fill="none" stroke="#212529" stroke-width="4" stroke-linejoin="round"/>
+    <text x="554.9" y="185.8" text-anchor="middle" dominant-baseline="central" font-size="32" font-weight="700" fill="#212529">أ</text>
+    <text x="143.8" y="179.7" text-anchor="middle" dominant-baseline="central" font-size="32" font-weight="700" fill="#212529">ب</text>
+    <text x="45.1" y="414.2" text-anchor="middle" dominant-baseline="central" font-size="32" font-weight="700" fill="#212529">ج</text>
+    <text x="456.2" y="420.3" text-anchor="middle" dominant-baseline="central" font-size="32" font-weight="700" fill="#212529">د</text>
+  </g>
+</svg>

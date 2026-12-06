@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600" role="img" aria-label="المعين" font-family="Tajawal, 'Noto Naskh Arabic', Arial, sans-serif">
+  <title>المعين</title>
+  <!-- الرموز: يخفيها التطبيق في المستوى المتقدم (.marks) -->
+  <g class="marks">
+    <line x1="510.0" y1="178.8" x2="90.0" y2="421.2" stroke="#d6336c" stroke-width="2.5" stroke-linecap="round"/>
+    <line x1="230.0" y1="178.8" x2="370.0" y2="421.2" stroke="#0c8599" stroke-width="2.5" stroke-linecap="round"/>
+    <line x1="401.5" y1="233.3" x2="408.5" y2="245.4" stroke="#d6336c" stroke-width="3" stroke-linecap="round"/>
+    <line x1="191.5" y1="354.6" x2="198.5" y2="366.7" stroke="#d6336c" stroke-width="3" stroke-linecap="round"/>
+    <line x1="257.2" y1="239.8" x2="269.3" y2="232.8" stroke="#0c8599" stroke-width="3" stroke-linecap="round"/>
+    <line x1="260.7" y1="245.9" x2="272.8" y2="238.9" stroke="#0c8599" stroke-width="3" stroke-linecap="round"/>
+    <line x1="327.2" y1="361.1" x2="339.3" y2="354.1" stroke="#0c8599" stroke-width="3" stroke-linecap="round"/>
+    <line x1="330.7" y1="367.2" x2="342.8" y2="360.2" stroke="#0c8599" stroke-width="3" stroke-linecap="round"/>
+    <polyline points="315.6,291.0 306.6,275.4 291.0,284.4" fill="none" stroke="#212529" stroke-width="2.5"/>
+    <line x1="431.6" y1="178.8" x2="419.7" y2="171.3" stroke="#1971c2" stroke-width="3" stroke-linecap="round"/>
+    <line x1="431.6" y1="178.8" x2="419.7" y2="186.2" stroke="#1971c2" stroke-width="3" stroke-linecap="round"/>
+    <line x1="291.6" y1="421.2" x2="279.7" y2="413.8" stroke="#1971c2" stroke-width="3" stroke-linecap="round"/>
+    <line x1="291.6" y1="421.2" x2="279.7" y2="428.7" stroke="#1971c2" stroke-width="3" stroke-linecap="round"/>
+    <line x1="190.8" y1="246.7" x2="178.4" y2="253.2" stroke="#1971c2" stroke-width="3" stroke-linecap="round"/>
+    <line x1="190.8" y1="246.7" x2="191.3" y2="260.6" stroke="#1971c2" stroke-width="3" stroke-linecap="round"/>
+    <line x1="195.8" y1="238.0" x2="183.4" y2="244.6" stroke="#1971c2" stroke-width="3" stroke-linecap="round"/>
+    <line x1="195.8" y1="238.0" x2="196.3" y2="252.0" stroke="#1971c2" stroke-width="3" stroke-linecap="round"/>
+    <line x1="470.8" y1="246.7" x2="458.4" y2="253.2" stroke="#1971c2" stroke-width="3" stroke-linecap="round"/>
+    <line x1="470.8" y1="246.7" x2="471.3" y2="260.6" stroke="#1971c2" stroke-width="3" stroke-linecap="round"/>
+    <line x1="475.8" y1="238.0" x2="463.4" y2="244.6" stroke="#1971c2" stroke-width="3" stroke-linecap="round"/>
+    <line x1="475.8" y1="238.0" x2="476.3" y2="252.0" stroke="#1971c2" stroke-width="3" stroke-linecap="round"/>
+    <line x1="342.0" y1="187.8" x2="342.0" y2="169.8" stroke="#e03131" stroke-width="3" stroke-linecap="round"/>
+    <line x1="202.0" y1="430.2" x2="202.0" y2="412.2" stroke="#e03131" stroke-width="3" stroke-linecap="round"/>
+    <line x1="153.8" y1="328.7" x2="138.2" y2="319.7" stroke="#e03131" stroke-width="3" stroke-linecap="round"/>
+    <line x1="433.8" y1="328.7" x2="418.2" y2="319.7" stroke="#e03131" stroke-width="3" stroke-linecap="round"/>
+    <polyline points="474.0,178.8 474.0,180.3 474.1,181.9 474.3,183.5 474.5,185.0 474.9,186.5 475.2,188.1 475.7,189.6 476.2,191.1 476.7,192.5 477.4,194.0 478.1,195.4 478.8,196.8 479.6,198.1 480.5,199.4 481.4,200.7 482.4,201.9 483.5,203.1 484.5,204.2 485.7,205.3 486.9,206.3 488.1,207.3 489.4,208.2 490.7,209.1 492.0,209.9" fill="none" stroke="#f08c00" stroke-width="3" stroke-linecap="round"/>
+    <polyline points="108.0,390.1 109.3,390.9 110.6,391.8 111.9,392.7 113.1,393.7 114.3,394.7 115.5,395.8 116.5,396.9 117.6,398.1 118.6,399.3 119.5,400.6 120.4,401.9 121.2,403.2 121.9,404.6 122.6,406.0 123.3,407.5 123.8,408.9 124.3,410.4 124.8,411.9 125.1,413.5 125.5,415.0 125.7,416.5 125.9,418.1 126.0,419.7 126.0,421.2" fill="none" stroke="#f08c00" stroke-width="3" stroke-linecap="round"/>
+    <polyline points="266.0,178.8 265.9,181.9 265.5,185.0 264.8,188.1 263.8,191.1 262.6,194.0 261.2,196.8 259.5,199.4 257.6,201.9 255.5,204.2 253.1,206.3 250.6,208.2 248.0,209.9 245.2,211.4 242.3,212.6 239.3,213.5 236.3,214.2 233.1,214.6 230.0,214.8 226.9,214.6 223.7,214.2 220.7,213.5 217.7,212.6 214.8,211.4 212.0,209.9" fill="none" stroke="#2f9e44" stroke-width="3" stroke-linecap="round"/>
+    <polyline points="275.0,178.8 274.8,182.7 274.3,186.6 273.5,190.4 272.3,194.1 270.8,197.8 269.0,201.3 266.9,204.6 264.5,207.7 261.8,210.6 258.9,213.2 255.8,215.6 252.5,217.7 249.0,219.5 245.4,221.0 241.6,222.2 237.8,223.1 233.9,223.6 230.0,223.8 226.1,223.6 222.2,223.1 218.4,222.2 214.6,221.0 211.0,219.5 207.5,217.7" fill="none" stroke="#2f9e44" stroke-width="3" stroke-linecap="round"/>
+    <polyline points="388.0,390.1 385.2,388.6 382.3,387.4 379.3,386.5 376.3,385.8 373.1,385.4 370.0,385.2 366.9,385.4 363.7,385.8 360.7,386.5 357.7,387.4 354.8,388.6 352.0,390.1 349.4,391.8 346.9,393.7 344.5,395.8 342.4,398.1 340.5,400.6 338.8,403.2 337.4,406.0 336.2,408.9 335.2,411.9 334.5,415.0 334.1,418.1 334.0,421.2" fill="none" stroke="#2f9e44" stroke-width="3" stroke-linecap="round"/>
+    <polyline points="392.5,382.3 389.0,380.5 385.4,379.0 381.6,377.8 377.8,376.9 373.9,376.4 370.0,376.2 366.1,376.4 362.2,376.9 358.4,377.8 354.6,379.0 351.0,380.5 347.5,382.3 344.2,384.4 341.1,386.8 338.2,389.4 335.5,392.3 333.1,395.4 331.0,398.7 329.2,402.2 327.7,405.9 326.5,409.6 325.7,413.4 325.2,417.3 325.0,421.2" fill="none" stroke="#2f9e44" stroke-width="3" stroke-linecap="round"/>
+  </g>
+  <g class="shape">
+    <polygon points="510.0,178.8 230.0,178.8 90.0,421.2 370.0,421.2" fill="none" stroke="#212529" stroke-width="4" stroke-linejoin="round"/>
+    <text x="536.0" y="163.8" text-anchor="middle" dominant-baseline="central" font-size="32" font-weight="700" fill="#212529">أ</text>
+    <text x="215.0" y="152.8" text-anchor="middle" dominant-baseline="central" font-size="32" font-weight="700" fill="#212529">ب</text>
+    <text x="64.0" y="436.2" text-anchor="middle" dominant-baseline="central" font-size="32" font-weight="700" fill="#212529">ج</text>
+    <text x="385.0" y="447.2" text-anchor="middle" dominant-baseline="central" font-size="32" font-weight="700" fill="#212529">د</text>
+  </g>
+</svg>
