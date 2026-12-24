@@ -8680,6 +8680,16 @@
     "date_added": "2026-02-27"
   },
   {
+    "id": "threejs-cinematic-scenes",
+    "path": "skills/threejs-cinematic-scenes",
+    "category": "uncategorized",
+    "name": "threejs-cinematic-scenes",
+    "description": "Turn a reference image into a cinematic real-time three.js scene or trailer. Use for film-look WebGL, volumetric clouds, god rays, look-dev audits, or offline 4K renders.",
+    "risk": "safe",
+    "source": "https://github.com/michaelheina/threejs-cinematic-skill-for-agents",
+    "date_added": "2026-12-24"
+  },
+  {
     "id": "threejs-skills",
     "path": "skills/threejs-skills",
     "category": "uncategorized",

@@ -80,6 +80,12 @@ The following skills were added from the curated collection at [VoltAgent/awesom
 | `fp-ts-react`     | [whatiskadudoing/fp-ts-skills](https://github.com/whatiskadudoing/fp-ts-skills) | Compatible | fp-ts with React 18/19 and Next.js                       |
 | `fp-ts-errors`    | [whatiskadudoing/fp-ts-skills](https://github.com/whatiskadudoing/fp-ts-skills) | Compatible | Type-safe error handling with Either and TaskEither      |
 
+## Skills from michaelheina/threejs-cinematic-skill-for-agents
+
+| Skill                      | Original Source                                                                                                                 | License | Notes                                                                    |
+| :------------------------- | :------------------------------------------------------------------------------------------------------------------------------ | :------ | :----------------------------------------------------------------------- |
+| `threejs-cinematic-scenes` | [michaelheina/threejs-cinematic-skill-for-agents](https://github.com/michaelheina/threejs-cinematic-skill-for-agents) | MIT     | Imported at commit `97cabb3`; metadata and headings adapted for this repo |
+
 ## License Policy
 
 - **Code**: All original code in this repository is **MIT**.

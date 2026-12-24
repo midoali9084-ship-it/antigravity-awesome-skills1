@@ -1,6 +1,6 @@
 {
   "generatedAt": "2026-02-08T00:00:00.000Z",
-  "total": 954,
+  "total": 955,
   "skills": [
     {
       "id": "00-andruia-consultant",
@@ -19575,6 +19575,32 @@
         "attack"
       ],
       "path": "skills/threat-modeling-expert/SKILL.md"
+    },
+    {
+      "id": "threejs-cinematic-scenes",
+      "name": "threejs-cinematic-scenes",
+      "description": "Turn a reference image into a cinematic real-time three.js scene or trailer. Use for film-look WebGL, volumetric clouds, god rays, look-dev audits, or offline 4K renders.",
+      "category": "general",
+      "tags": [
+        "threejs",
+        "cinematic",
+        "scenes"
+      ],
+      "triggers": [
+        "threejs",
+        "cinematic",
+        "scenes",
+        "turn",
+        "reference",
+        "image",
+        "real",
+        "time",
+        "three",
+        "js",
+        "scene",
+        "trailer"
+      ],
+      "path": "skills/threejs-cinematic-scenes/SKILL.md"
     },
     {
       "id": "threejs-skills",
