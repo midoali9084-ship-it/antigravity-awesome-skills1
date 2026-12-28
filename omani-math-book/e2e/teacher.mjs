@@ -1,0 +1,10 @@
+import { open, ok, eq, student } from './kit.mjs';
+const A = (q, skill, stage, label, given, good) => ({ q, skill, stage, label, given, ok: good, first: true, at: 1767000000000 });
+export default async function () {
+  const a = student('نور الحارثية', 'quiz', { quizBest: 90, quizTries: 2, answers: [A('car/diff', 'problem', 'car', 'ما كتلة البنزين الذي استُهلك في الرحلة؟', '١٤٫٧ كغم', false), A('car/diff', 'problem', 'car', 'ما كتلة البنزين الذي استُهلك في الرحلة؟', '١٣٫٣ كغم', true), A('quiz/q3', 'reading', 'quiz', 'اقرأ التدريج: ما الكتلة التي يُظهرها الميزان؟', '١٣٥٠ غم', false)] }), b = student('سالم البلوشي', 'lab', { answers: [A('car/diff', 'problem', 'car', 'ما كتلة البنزين الذي استُهلك في الرحلة؟', '٢٤٤٢٫٧ كغم', false)] });
+  const t = await open({ others: [a, b], path: '/teacher.html' }); const { page } = t; await page.waitForSelector('[data-id=student]'); eq(await page.locator('[data-id=student]').count(), 2, 'عدد الطلاب');
+  const body = await page.locator('.report').innerText(); for (const x of ['نور الحارثية', 'سالم البلوشي', '٩٠٪', 'أكثر الأسئلة إخفاقًا', 'أخطأ فيه ٢ من ٢']) ok(body.includes(x), `يظهر: ${x}`);
+  const pdf = async (n) => { const d = page.waitForEvent('download'); await t.click('pdf'); const f = await d; if (process.env.OUT) await f.saveAs(`${process.env.OUT}/${n}.pdf`); ok(f.suggestedFilename().endsWith('.pdf'), `ملف PDF: ${f.suggestedFilename()}`); }; await pdf('class');
+  await page.getByRole('button', { name: 'نور الحارثية' }).click(); const one = await page.locator('.report').innerText(); for (const x of ['صحّحها لاحقًا', 'لم يصحّحها بعد', '٨٠٪', 'مختبر الكتلة والسعة', 'قراءة التدريج']) ok(one.includes(x), `تقرير الطالب: ${x}`); await pdf('student'); await t.click('back');
+  await page.fill('[type=search]', 'سالم'); eq(await page.locator('[data-id=student]').count(), 1, 'البحث'); if (process.env.OUT) { await page.fill('[type=search]', ''); await page.screenshot({ path: `${process.env.OUT}/teacher.png`, fullPage: true }); } t.clean();
+}
