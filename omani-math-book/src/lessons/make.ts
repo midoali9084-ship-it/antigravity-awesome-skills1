@@ -25,14 +25,18 @@ export const order = (prompt: string, cards: [string, number][], m: More & { des
 export const match = (prompt: string, pairs: [string, string][], m: More & { extra?: string[] } = {}) => task(prompt, { type: 'place', cards: [...pairs.map((p) => p[1]), ...(m.extra ?? [])], slots: pairs.map(([text, c]) => ({ text, accept: [c] })), decoys: !!m.extra?.length }, m);
 /** تصنيف في صناديق: {عنوان الصندوق: بطاقاته}. */
 export const sort = (prompt: string, bins: Record<string, string[]>, m: More & { extra?: string[] } = {}) => task(prompt, { type: 'place', cards: [...Object.values(bins).flat(), ...(m.extra ?? [])], slots: Object.entries(bins).map(([text, accept]) => ({ text, accept, many: true })), decoys: !!m.extra?.length }, m);
-export const place = (prompt: string, cards: string[], slots: Slot[], m: More & Partial<Extract<TaskInput, { type: 'place' }>> = {}) => task(prompt, { type: 'place', cards, slots, decoys: m.decoys, lines: m.lines, fixed: m.fixed, expr: m.expr, tiny: m.tiny }, m);
+export const place = (prompt: string, cards: string[], slots: Slot[], m: More & Partial<Extract<TaskInput, { type: 'place' }>> = {}) => task(prompt, { type: 'place', cards, slots, decoys: m.decoys, lines: m.lines, fixed: m.fixed, expr: m.expr, tiny: m.tiny, any: m.any, ban: m.ban }, m);
+/** تكوين عدد من بطاقات أرقام. الخانات مرتبة من أكبر منزلة (يسارًا) إلى أصغرها. */
+export const digits = (prompt: string, cards: string[], answer: string, m: More = {}) => { const a = [...answer.replace('.', '٫')]; return place(prompt, cards, a.map((c, k) => ({ accept: [c], at: [(k - (a.length - 1) / 2) * 0.68, 0] as Pt })), m); };
 /** تكوين تعبير عددي من بطاقات الأعداد والعمليات، ويُقبل أي حل صحيح. */
 export const expr = (prompt: string, nums: number[], target: number, m: More & { ops?: string[] } = {}) => { const ops = m.ops ?? ['+', '−', '×', '÷', '(', ')']; return place(prompt, [...nums.map(String), ...ops], Array.from({ length: nums.length * 2 + 1 }, () => ({ accept: [] })), { ...m, expr: target, decoys: true, tiny: true }); };
 export const shade = (prompt: string, board: Board, counts: Partial<Record<Color, number>>, m: More = {}) => task(prompt, { type: 'shade', counts }, { ...m, board });
+/** رسم مستطيل بتلوين مربعاته: w × h مربعًا بأي اتجاه وفي أي مكان من الشبكة. */
+export const drawRect = (prompt: string, cols: number, rows: number, w: number, h: number, color: Color, m: More = {}) => task(prompt, { type: 'shade', counts: { [color]: w * h }, box: [w, h], sample: Object.fromEntries(Array.from({ length: w * h }, (_, k) => [`${Math.floor(k / w)}/${k % w}`, color])) }, { ...m, board: { type: 'grid', cols, rows } });
 export const points = (prompt: string, board: Board, answer: Pt[], m: More & { any?: Pt[][] } = {}) => task(prompt, { type: 'points', answer, any: m.any }, { ...m, board });
 export const dial = (prompt: string, board: Board, answer: number, step: number, m: More & { tol?: number; start?: number; suffix?: string } = {}) => task(prompt, { type: 'dial', answer, step, tol: m.tol ?? 0, start: m.start ?? 0, suffix: m.suffix }, { ...m, board });
 export const build = (prompt: string, board: Board, answer: number[], step: number, m: More = {}) => task(prompt, { type: 'bars', answer, step }, { ...m, board });
-export const pour = (prompt: string, caps: number[], start: number[], goal: number[], unit: string, m: More = {}) => task(prompt, { type: 'pour', goal }, { ...m, board: { type: 'pour', caps, start, unit } });
+export const pour = (prompt: string, caps: number[], start: number[], goal: number[], unit: string, m: More & { free?: boolean } = {}) => task(prompt, { type: 'pour', goal, free: m.free }, { ...m, board: { type: 'pour', caps, start, unit } });
 export const paint = (prompt: string, board: Board, colors: number, m: More = {}) => task(prompt, { type: 'paint', colors }, { ...m, board });
 export const open = (prompt: string, m: More & { button?: string } = {}) => task(prompt, { type: 'open', button: m.button }, m);
 

@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import gsap from 'gsap';
 import type { Board, Color, Pt, Task } from '../engine/types';
 import { ar } from '../engine/numbers';
-import { CITIES } from '../engine/cities';
+import { CITIES, clipLand, type View } from '../engine/cities';
 import { reveal, useT } from '../engine/tasks';
 import { sfx } from '../engine/audio';
 import { Plate, useCanvasTexture } from '../scene/bits';
@@ -57,15 +57,16 @@ function Clock({ h, m, R, id }: { h: number; m: number; R: number; id: number })
 }
 
 /** خريطة العالم بأشرطة المناطق الزمنية: لمس المدينة يظهر فرقها عن توقيت غرينتش. */
-export function WorldMap({ cities, w, h }: B<'map'>) {
-  const H = Math.min(h, w * 0.47), y0 = -56, y1 = 78, X = (lon: number) => (lon / 360) * w, Y = (lat: number) => ((lat - (y0 + y1) / 2) / (y1 - y0)) * (H - 0.3) + 0.12, [on, set] = useState<string[]>([]);
-  const land = useMemo(() => { const g = (LAND as number[][]).map((p) => { const s = new THREE.Shape(); for (let i = 0; i < p.length; i += 2) s[i ? 'lineTo' : 'moveTo'](X(p[i]), Y(Math.max(y0 - 1, Math.min(y1 + 1, p[i + 1])))); return s; }); return new THREE.ExtrudeGeometry(g, { depth: 0.05, bevelEnabled: false }); }, [w, H]); // eslint-disable-line
+export function WorldMap({ cities, view, route, plain, w: W0, h }: B<'map'>) {
+  const V: View = view ?? [-180, -56, 180, 78], [x0, y0, x1, y1] = V, w = view ? Math.min(W0, ((x1 - x0) / (y1 - y0)) * 0.7 * h) : W0, H = view ? h : Math.min(h, w * 0.47), X = (lon: number) => ((lon - (x0 + x1) / 2) / (x1 - x0)) * w, Y = (lat: number) => ((lat - (y0 + y1) / 2) / (y1 - y0)) * (H - (view ? 0 : 0.3)) + (view ? 0 : 0.12), [on, set] = useState<string[]>([]);
+  const land = useMemo(() => { const g = (LAND as number[][]).map((p) => (view ? clipLand(p, V) : p)).filter((p) => p.length > 5).map((p) => { const s = new THREE.Shape(); for (let i = 0; i < p.length; i += 2) s[i ? 'lineTo' : 'moveTo'](X(p[i]), Y(view ? p[i + 1] : Math.max(y0 - 1, Math.min(y1 + 1, p[i + 1])))); return s; }); return new THREE.ExtrudeGeometry(g, { depth: 0.05, bevelEnabled: false }); }, [w, H]); // eslint-disable-line
   useEffect(() => () => land.dispose(), [land]);
   return (
     <group>
-      <Panel3 w={w} h={H} k="map" frame="#005bac" draw={(g, W, HH) => { for (let i = -12; i <= 12; i++) { const s = W / 25, c = (i + 12.5) * s; g.fillStyle = i % 2 ? '#bfe3f2' : '#d6eef7'; g.fillRect(c - s / 2, 0, s, HH); g.fillStyle = i === 0 ? '#c81f5a' : '#0a3f73'; g.fillRect(c - s / 2, HH - 0.21 * (W / w), s, 0.21 * (W / w)); g.fillStyle = '#fff'; g.font = `800 ${0.12 * (W / w)}px ${UI}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(ar(Math.abs(i)) + (i < 0 ? '−' : ''), c, HH - 0.1 * (W / w)); } }} />
+      <Panel3 w={w} h={H} k={`map${view}`} frame="#005bac" draw={(g, W, HH) => { if (view || plain) { g.fillStyle = '#cfeaf5'; g.fillRect(0, 0, W, HH); return; } for (let i = -12; i <= 12; i++) { const s = W / 25, c = (i + 12.5) * s; g.fillStyle = i % 2 ? '#bfe3f2' : '#d6eef7'; g.fillRect(c - s / 2, 0, s, HH); g.fillStyle = i === 0 ? '#c81f5a' : '#0a3f73'; g.fillRect(c - s / 2, HH - 0.21 * (W / w), s, 0.21 * (W / w)); g.fillStyle = '#fff'; g.font = `800 ${0.12 * (W / w)}px ${UI}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(ar(Math.abs(i)) + (i < 0 ? '−' : ''), c, HH - 0.1 * (W / w)); } }} />
       <mesh geometry={land} position-z={0.005} castShadow receiveShadow><Mat c="#8fbf6a" rough={0.85} /></mesh>
-      {cities.map((c) => { const k = CITIES[c], sel = on.includes(c); return <Tap key={c} name={`city_${c}`} position={[X(k.lon), Y(k.lat), 0.06]} onTap={() => { sfx('pop'); set(sel ? on.filter((x) => x !== c) : [...on.slice(-1), c]); }}><mesh position-z={0.06} rotation-x={Math.PI / 2} castShadow><coneGeometry args={[0.045, 0.13, 12]} /><Mat c={sel ? '#c81f5a' : '#e2572b'} glow={sel ? 0.6 : 0.2} /></mesh><mesh><sphereGeometry args={[0.13, 8, 6]} /><meshBasicMaterial transparent opacity={0} depthWrite={false} /></mesh>{sel ? <Txt text={`${c}\n${k.off === 0 ? 'توقيت غرينتش' : `${k.off > 0 ? '+' : '−'}${k.off} س`}`} size={0.15} bg="#fff" border="#c81f5a" position={[0, 0.28, 0.2]} /> : cities.length < 7 && <Txt text={c} size={0.14} bg="#ffffffdd" position={[0, 0.15, 0.12]} />}</Tap>; })}
+      {route && cities.slice(1).map((c, i) => { const a = CITIES[cities[i]], b = CITIES[c]; return <Rod key={c} a={[X(a.lon), Y(a.lat), 0.075]} b={[X(b.lon), Y(b.lat), 0.075]} r={0.018} color="#c81f5a" />; })}
+      {cities.map((c) => { const k = CITIES[c], sel = on.includes(c); return <Tap key={c} name={`city_${c}`} position={[X(k.lon), Y(k.lat), 0.06]} onTap={() => { sfx('pop'); set(sel ? on.filter((x) => x !== c) : [...on.slice(-1), c]); }}><mesh position-z={0.06} rotation-x={Math.PI / 2} castShadow><coneGeometry args={[0.045, 0.13, 12]} /><Mat c={sel ? '#c81f5a' : '#e2572b'} glow={sel ? 0.6 : 0.2} /></mesh><mesh><sphereGeometry args={[0.13, 8, 6]} /><meshBasicMaterial transparent opacity={0} depthWrite={false} /></mesh>{sel ? <Txt text={plain || k.off === undefined ? c : `${c}\n${k.off === 0 ? 'توقيت غرينتش' : `${k.off > 0 ? '+' : '−'}${k.off} س`}`} size={0.15} bg="#fff" border="#c81f5a" position={[0, 0.28, 0.2]} /> : cities.length < 7 && <Txt text={c} size={0.14} bg="#ffffffdd" position={[0, 0.15, 0.12]} />}</Tap>; })}
     </group>
   );
 }

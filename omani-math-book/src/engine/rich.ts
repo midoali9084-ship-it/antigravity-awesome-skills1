@@ -24,4 +24,4 @@ export const plain = (src: string) => segments(src).map((x) => (x.t === 'frac' ?
 
 const NAMES: Record<string, string> = { '1/2': 'نصف', '1/3': 'ثلث', '2/3': 'ثلثين', '1/4': 'ربع', '3/4': 'ثلاثة أرباع', '1/5': 'خمس', '2/5': 'خمسين', '3/5': 'ثلاثة أخماس', '4/5': 'أربعة أخماس', '1/10': 'عشر' };
 /** صيغة للنطق. */
-export const spoken = (src: string) => src.replace(/\{(?:(\S+) )?([^/}]+)\/([^}]+)\}/g, (_, w, n, d) => `${w ? `${w} و ` : ''}${NAMES[`${n}/${d}`] ?? `${n} على ${d}`}`).replace(/سم\^2/g, 'سنتيمتر مربع').replace(/م\^2/g, 'متر مربع').replace(/\^2/g, ' مربع').replace(/(^|\s)-(?=\d)/g, '$1سالب ').replace(/×/g, ' في ').replace(/÷/g, ' على ').replace(/%/g, ' بالمئة ').replace(/(\d)\.(\d)/g, '$1 فاصلة $2');
+export const spoken = (src: string) => src.replace(/\{(?:([^\s{}/]+) )?([^/}]+)\/([^}]+)\}/g, (_, w, n, d) => `${w ? `${w} و ` : ''}${NAMES[`${n}/${d}`] ?? `${n} على ${d}`}`).replace(/سم\^2/g, 'سنتيمتر مربع').replace(/م\^2/g, 'متر مربع').replace(/\^2/g, ' مربع').replace(/(^|\s)-(?=\d)/g, '$1سالب ').replace(/×/g, ' في ').replace(/÷/g, ' على ').replace(/%/g, ' بالمئة ').replace(/(\d)\.(\d)/g, '$1 فاصلة $2');

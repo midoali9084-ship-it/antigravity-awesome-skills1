@@ -21,7 +21,7 @@ export type Board =
   | { type: 'cards'; cards: string[]; per?: number }
   | { type: 'table'; head?: string[]; rows: string[][]; title?: string }
   | { type: 'clock'; clocks: { label?: string; h: number; m: number }[] }
-  | { type: 'map'; cities: string[] }
+  | { type: 'map'; cities: string[]; /** جزء من الخريطة: طول وعرض الركنين */ view?: [number, number, number, number]; /** خط يصل المدن بترتيبها */ route?: boolean; /** بلا فروق توقيت عند اللمس */ plain?: boolean }
   | { type: 'lines'; rows: LineRow[]; marks?: { v: number; label: string }[]; at?: number; unit?: string }
   | { type: 'graph'; x: LineRow; y: LineRow; series: { pts: Pt[]; color: Color; label?: string }[] }
   | { type: 'bars'; y: LineRow; bars: { label: string; v: number; color?: Color }[]; title?: string }
@@ -34,6 +34,8 @@ export type Board =
   | { type: 'balance'; right: string; left: string; heavy?: 'right' | 'left' | 'none' }
   | { type: 'jars'; jars: { label: string; max: number; parts: { v: number; color: Color; label?: string }[] }[] }
   | { type: 'pour'; caps: number[]; start: number[]; unit: string }
+  /** منقلة بذراع متحرك. piece: قطعة زاويتها هذه الدرجات توضع على المنقلة لقياسها. */
+  | { type: 'protractor'; piece?: number; label?: string }
   | { type: 'solid'; solids: { shape: SolidName; label?: string; color?: Color }[] };
 
 /** حقل: عدد، أو وقت [ساعة، دقيقة]، أو كسر [بسط، مقام]، أو عدد كسري [صحيح، بسط، مقام]. */
@@ -46,12 +48,12 @@ export interface Slot { text?: string; accept: string[]; many?: boolean; at?: Pt
 export type TaskInput =
   | { type: 'num'; fields: Field[] }
   | { type: 'pick'; options: string[]; answer: number | number[] }
-  | { type: 'place'; cards: string[]; slots: Slot[]; decoys?: boolean; lines?: { slots: number[]; sum: number }[]; fixed?: { text: string; at: Pt }[]; expr?: number; tiny?: boolean }
-  | { type: 'shade'; counts: Partial<Record<Color, number>> }
+  | { type: 'place'; cards: string[]; slots: Slot[]; decoys?: boolean; lines?: { slots: number[]; sum: number | number[]; /** أوزان المنازل */ w?: number[]; /** مسار الخط المرسوم */ path?: Pt[] }[]; fixed?: { text: string; at: Pt }[]; /** ترتيبات كاملة أخرى صحيحة */ any?: string[][]; /** خانات لا تقبل بطاقة */ ban?: { card: string; slots: number[] }; expr?: number; tiny?: boolean }
+  | { type: 'shade'; counts: Partial<Record<Color, number>>; /** أبعاد المستطيل الذي يقع فيه كل لون (بأي اتجاه) */ box?: [number, number]; /** حل نموذجي حين لا يكفي العدد */ sample?: Record<string, Color> }
   | { type: 'points'; answer: Pt[]; any?: Pt[][] }
   | { type: 'dial'; answer: number; tol: number; step: number; start: number; suffix?: string }
   | { type: 'bars'; answer: number[]; step: number; tol?: number }
-  | { type: 'pour'; goal: number[] }
+  | { type: 'pour'; goal: number[]; /** تُقبل الكميات في أي أوعية */ free?: boolean }
   | { type: 'paint'; colors: number }
   | { type: 'open'; button?: string };
 export interface Task { id: string; prompt: string; skill: Skill; board?: Board; input: TaskInput; hints?: string[]; explain?: string }

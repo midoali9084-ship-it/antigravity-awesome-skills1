@@ -111,3 +111,29 @@ export function Lines({ rows, marks, at: start, w, h, dial }: B<'lines'> & { dia
   );
 }
 export { Tap };
+
+/** منقلة نصف دائرية: صفرها على اليمين، وذراعها يُسحب. تُستعمل لقياس قطعة أو لرسم زاوية. */
+export function Protractor({ piece, label, w, h, dial }: B<'protractor'> & { dial?: { step: number } }) {
+  const v = useT((s) => s.dial), solved = useT((s) => s.solved || s.shown || s.locked), [own, setOwn] = useState(60), cur = dial ? v : own, st = dial?.step ?? 5, R = Math.min(w / 2 - 0.35, h - 0.75), r = R * 0.62, y0 = -Math.min(h, R + 0.7) / 2 + 0.36, g = useRef<THREE.Group>(null);
+  const dir = (a: number): Pt => [Math.cos((a * Math.PI) / 180), Math.sin((a * Math.PI) / 180)], [cx, cy] = dir(cur);
+  const grab = useGrab(g, (p) => { let a = (Math.atan2(p.y - y0, p.x) * 180) / Math.PI; if (a < 0) a = p.x < 0 ? 180 : 0; const n = Math.max(0, Math.min(180, Math.round(a / st) * st)); if (dial) useT.setState({ dial: n }); else setOwn(n); }, () => sfx('place'), !(dial && solved));
+  const clay = useMemo((): Pt[] | null => { if (piece === undefined) return null; const n = 9; return [[0, 0], ...Array.from({ length: n + 1 }, (_, i): Pt => { const a = (piece * i) / n, k = r * (i === 0 || i === n ? 0.98 : 0.8 + ((i * 7) % 5) * 0.045), d = dir(a); return [d[0] * k, d[1] * k]; })]; }, [piece, r]);
+  const fan = useMemo(() => new THREE.CircleGeometry(r * 0.34, 40, 0, Math.max(0.001, (cur * Math.PI) / 180)), [cur, r]);
+  return (
+    <group ref={g}>
+      <Panel3 w={Math.min(w, 2 * R + 0.6)} h={Math.min(h, R + 0.7)} k={`${R}`} draw={(c, W, H) => {
+        const u = W / Math.min(w, 2 * R + 0.6), X = W / 2, Y = H - 0.36 * u; c.fillStyle = '#dff1fb'; c.beginPath(); c.arc(X, Y, R * u, Math.PI, 0); c.fill(); c.strokeStyle = '#0a3f73'; c.lineWidth = 5; c.stroke(); c.beginPath(); c.moveTo(X - R * u, Y); c.lineTo(X + R * u, Y); c.stroke(); c.fillStyle = '#0a3f73'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.font = `800 ${0.15 * u}px ${UI}`;
+        for (let a = 0; a <= 180; a += 2) { const [x, y] = dir(a), k = a % 10 ? 0.07 : 0.14; c.lineWidth = a % 10 ? 2 : 4; c.beginPath(); c.moveTo(X + x * R * u, Y - y * R * u); c.lineTo(X + x * (R - k) * u, Y - y * (R - k) * u); c.stroke(); if (a % 20 === 0) c.fillText(ar(a), X + x * (R - 0.27) * u, Y - y * (R - 0.27) * u - (a % 180 ? 0 : 0.1 * u)); }
+      }} />
+      <group position={[0, y0, 0]}>
+        {clay && <Slab pts={clay} depth={0.07} color="#c19256" />}
+        <mesh geometry={fan} position-z={0.1}><meshBasicMaterial color="#ffd45c" transparent opacity={0.55} /></mesh>
+        <Rod a={[0, 0, 0.1]} b={[R * 0.98, 0, 0.1]} r={0.02} color="#005bac" />
+        <Rod a={[0, 0, 0.11]} b={[cx * R * 0.98, cy * R * 0.98, 0.11]} r={0.02} color="#c81f5a" />
+        <mesh position-z={0.12}><sphereGeometry args={[0.055, 16, 12]} /><Mat c="#22303c" /></mesh>
+        <group name="cursor" position={[cx * R * 0.86, cy * R * 0.86, 0.14]} {...grab}><mesh castShadow><sphereGeometry args={[0.11, 20, 14]} /><Mat c="#c81f5a" glow={0.25} /></mesh><mesh><sphereGeometry args={[0.27, 8, 6]} /><meshBasicMaterial transparent opacity={0} depthWrite={false} /></mesh></group>
+        {label && <Txt text={label} size={0.19} bg="#ffd45c" color="#4a3300" position={[0, -0.21, 0.1]} />}
+      </group>
+    </group>
+  );
+}

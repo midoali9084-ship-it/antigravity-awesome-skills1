@@ -2,7 +2,7 @@ import { f, lesson, num, order, pick, time } from './make';
 import type { Board } from '../engine/types';
 import { CITIES } from '../engine/cities';
 
-const map = (...cities: string[]): Board => ({ type: 'map', cities }), all = Object.keys(CITIES), off = (c: string) => CITIES[c].off;
+const map = (...cities: string[]): Board => ({ type: 'map', cities }), all = Object.keys(CITIES), off = (c: string) => CITIES[c].off!;
 const gap = (a: string, b: string) => f(Math.abs(off(a) - off(b)), 'ساعة', `${a} و${b}`);
 const when = (h: number, m: number, a: string, b: string) => { const t = (h + off(b) - off(a) + 24) % 24, d = off(b) - off(a); return num(`إذا كانت الساعة ${h}:${String(m).padStart(2, '0')} في ${a}، فكم سيكون الوقت في ${b}؟`, time(t, m), { board: map(a, b), explain: `${b} ${d > 0 ? 'متقدمة' : 'متأخرة'} بنحو ${Math.abs(d)} ساعة على خريطة الكتاب.` }); };
 

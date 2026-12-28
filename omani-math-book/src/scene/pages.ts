@@ -1,8 +1,8 @@
-import type { Lesson, PageBlock } from '../engine/types';
+import type { Board, Lesson, PageBlock } from '../engine/types';
 import { CONTENTS, itemOf } from '../engine/lessons';
 import { ar } from '../engine/numbers';
 import { BOOK, UI, box, canvas, code, drawTool, para, rich, richHeight, type Ctx } from './draw';
-import { sketch } from './sketch';
+import { sketch, sketchPlace } from './sketch';
 import { thumb } from './thumbs';
 
 /** منطقة قابلة للمس داخل الصفحة، بإحداثيات نسبية (٠–١) من أعلى اليسار. */
@@ -110,7 +110,7 @@ function stageBlock(g: Ctx, hot: Hot[], l: Lesson, id: string, y: number, h: num
   box(g, 50, y, PW - 100, H, 30, '#fff', C.main, 5); g.fillStyle = C.dark; g.beginPath(); g.arc(PW - 104, y + 48, 32, 0, 7); g.fill(); g.fillStyle = '#fff'; g.textAlign = 'center'; g.font = `800 38px ${UI}`; g.fillText(ar(k), PW - 104, y + 62);
   g.fillStyle = C.dark; g.textAlign = 'right'; g.font = `800 40px ${UI}`; g.fillText(s.title, PW - 152, y + 62, PW - 460); box(g, 80, y + 20, 190, 54, 27, '#c81f5a'); g.fillStyle = '#fff'; g.textAlign = 'center'; g.font = `800 28px ${UI}`; g.fillText('المس لتبدأ', 175, y + 57); add(hot, 'stage', id, 50, y, PW - 100, H);
   if (s.kind === 'quiz') { rich(g, `${tasks.length} أسئلة متنوعة من الدرس، تصحيحها فوري، وفي نهايتها شهادتك.`, PW - 90, y + 88, PW - 190, { size: 36, font: BOOK, weight: 400 }); return y + h; }
-  const show = tasks.find((t) => t.board), pic = show?.board, tall = H > 520 && !!pic, pw = pic ? 400 : 0, ph = H * 0.5, tw = PW - 190 - (pic && !tall ? pw + 20 : 0); const at: [number, number, number, number] = tall ? [110, y + H - ph - 16, PW - 220, ph] : [82, y + 92, pw, H - 112]; if (pic) sketch(g, pic, ...at, show.input.type === 'bars' || show.input.type === 'shade');
+  const show = tasks.find((t) => t.board) ?? tasks.find((t) => t.input.type === 'place' && !t.input.tiny && t.input.expr === undefined), pic = show && (show.board ?? show.input), tall = H > 520 && !!pic, pw = pic ? 400 : 0, ph = H * 0.5, tw = PW - 190 - (pic && !tall ? pw + 20 : 0); const at: [number, number, number, number] = tall ? [110, y + H - ph - 16, PW - 220, ph] : [82, y + 92, pw, H - 112]; if (pic?.type === 'place') sketchPlace(g, pic, ...at); else if (pic) sketch(g, pic as Board, ...at, show!.input.type === 'bars' || show!.input.type === 'shade');
   const end = tall ? y + H - ph - 20 : y + H - 8; let t = y + 86; tasks.some((x, i) => { const p = x.prompt.split('\n')[0], o = { size: 35, font: BOOK, weight: 400 }, hh = richHeight(g, p, tw - 44, o); if (t + hh > end) return true; g.fillStyle = '#c81f5a'; g.font = `800 32px ${UI}`; g.textAlign = 'right'; g.textBaseline = 'alphabetic'; g.fillText(`${'أبجدهوزحطي'[i] ?? '•'}`, PW - 84, t + 35); rich(g, p, PW - 130, t, tw - 44, o); t += hh + 4; return false; });
   return y + h;
 }
