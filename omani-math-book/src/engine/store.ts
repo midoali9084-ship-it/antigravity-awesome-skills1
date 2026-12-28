@@ -1,6 +1,6 @@
 import { create } from 'zustand';
 import type { Answer, Lesson, Line, StudentRecord } from './types';
-import { LESSONS, itemOf, stageOf } from './lessons';
+import { LESSONS, itemOf, sectionOf, stageOf } from './lessons';
 import { addAnswer, currentStage, finishStage, isOpen, type Result, type Reward } from './progress';
 import { getRepo, type Repo } from './repo';
 import { setMuted, sfx, speak, stopVoice } from './audio';
@@ -13,7 +13,7 @@ export interface Insets { top: number; right: number; bottom: number; left: numb
 
 interface App {
   ready: boolean; repo: Repo | null; student: StudentRecord | null; saveError: boolean;
-  lesson: Lesson; spread: Spread; page: 'right' | 'left' | null; stageId: string | null; run: number;
+  lesson: Lesson; spread: Spread; page: 'right' | 'left' | null; stageId: string | null; run: number; section: number;
   bubble: (Line & { path: string | null }) | null; reward: (Reward & { stageId: string; result: Result }) | null;
   toast: string | null; certificate: boolean; badges: boolean; muted: boolean; quality: Quality; insets: Insets;
   boot(): Promise<void>;
@@ -21,7 +21,7 @@ interface App {
   signOut(): Promise<void>;
   go(s: Spread): void; focus(p: 'right' | 'left' | null): void; openLesson(id: string): void;
   enter(stageId: string): void; leave(to?: Spread): void; restart(): void;
-  say(key: string): void; tell(text: string): void; sayItem(id: string): void; sayConcept(id: string): void; hush(): void;
+  say(key: string): void; tell(text: string, say?: string): void; sayItem(id: string): void; sayConcept(id: string): void; hush(): void;
   answer(a: Omit<Answer, 'at' | 'first' | 'stage'>): void;
   complete(r: Result): void; advance(next: string): void; closeReward(next: boolean): void;
   set(p: Partial<App>): void;
@@ -32,6 +32,9 @@ const coarse = globalThis.matchMedia?.('(pointer: coarse)').matches ?? false;
 const forced = new URLSearchParams(globalThis.location?.search ?? '').get('q');
 let timer: ReturnType<typeof setTimeout> | undefined;
 
+/** يعود الطالب إلى آخر درس عمل فيه. */
+const resume = (s: StudentRecord) => { const at = (id: string) => Math.max(0, ...Object.values(s.lessons[id].stages).map((x) => x.at)), id = Object.keys(s.lessons).filter((k) => LESSONS[k]).sort((a, b) => at(b) - at(a))[0]; return id ? { lesson: LESSONS[id], section: sectionOf(id) } : {}; };
+
 export const useApp = create<App>((set, get) => {
   const store = (student: StudentRecord) => {
     set({ student });
@@ -41,21 +44,21 @@ export const useApp = create<App>((set, get) => {
   globalThis.addEventListener?.('pagehide', flush);
   return {
     ready: false, repo: null, student: null, saveError: false,
-    lesson: Object.values(LESSONS)[0], spread: 0, page: null, stageId: null, run: 0,
+    lesson: Object.values(LESSONS)[0], spread: 0, page: null, stageId: null, run: 0, section: 0,
     bubble: null, reward: null, toast: null, certificate: false, badges: false, muted: false,
     quality: forced === 'low' || forced === 'high' ? forced : coarse || (navigator.hardwareConcurrency ?? 8) < 6 ? 'low' : 'high',
     insets: { top: 0, right: 0, bottom: 0, left: 0 },
     set,
-    async boot() { const repo = await getRepo(); let student = null; try { student = await repo.restore(); } catch { set({ saveError: true }); } set({ repo, student, ready: true }); },
-    async signIn(a) { const student = await get().repo!.signIn(a); set({ student }); get().say('open'); },
+    async boot() { const repo = await getRepo(); let student = null; try { student = await repo.restore(); } catch { set({ saveError: true }); } set({ repo, student, ready: true, ...(student ? resume(student) : {}) }); },
+    async signIn(a) { const student = await get().repo!.signIn(a); set({ student, ...resume(student) }); get().say('open'); },
     async signOut() { flush(); await get().repo!.signOut(); stopVoice(); set({ student: null, spread: 0, stageId: null, page: null, bubble: null, reward: null, certificate: false }); },
     go(spread) {
       if (spread === get().spread) return;
       sfx('page'); set({ spread, page: null, stageId: null, bubble: null }); stopVoice();
-      if (spread === 0) get().say('open'); if (spread === 1) get().say('pickLesson'); if (spread === 2) get().say('pageHint');
+      if (spread === 0) get().say('open'); if (spread === 1) get().say('pickLesson'); if (spread === 2) get().say(get().lesson.id === '17-1' ? 'pageHint' : 'pageHint2');
     },
     focus: (page) => set({ page }),
-    openLesson(id) { const l = LESSONS[id]; if (!l) return; set({ lesson: l }); get().go(2); },
+    openLesson(id) { const l = LESSONS[id]; if (!l) return; set({ lesson: l, section: sectionOf(id), page: null }); if (get().spread === 2) set({ stageId: null }); get().go(2); },
     enter(stageId) {
       const { lesson, student } = get();
       if (!isOpen(lesson, student?.lessons[lesson.id], stageId)) { sfx('wrong'); get().tell(`أكمل مرحلة «${stageOf(lesson, stageOf(lesson, stageId).unlock.after!).title}» أولاً لتفتح هذه المرحلة.`); return; }
@@ -71,7 +74,7 @@ export const useApp = create<App>((set, get) => {
       const path = `${own ? get().lesson.id : 'core'}/${key}`;
       set({ bubble: { ...line, path } }); speak(path, line.say ?? line.text);
     },
-    tell(text) { set({ bubble: { text, path: null } }); speak(null, text); },
+    tell(text, say) { set({ bubble: { text, say, path: null } }); speak(null, say ?? text); },
     sayItem(id) { const l = get().lesson, i = itemOf(l, id); speak(`${l.id}/item_${id}`, i.say ?? i.name); },
     sayConcept(id) { const l = get().lesson, c = l.concepts.find((x) => x.id === id)!; const path = `${l.id}/concept_${id}`; set({ bubble: { text: `${c.term}: ${c.text}${c.note ? ` ${c.note}` : ''}`, path } }); speak(path, c.say ?? c.text); },
     hush() { stopVoice(); set({ bubble: null }); },

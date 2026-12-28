@@ -5,6 +5,7 @@ import gsap from 'gsap';
 import { useApp, useProgress, type Spread } from '../engine/store';
 import { sfx } from '../engine/audio';
 import { ar } from '../engine/numbers';
+import { LESSONS } from '../engine/lessons';
 import { currentStage, isOpen } from '../engine/progress';
 import { contentsPage, coverPage, insidePage, lessonPage, mapPage, nodeAt, type Hot, type Painted } from './pages';
 import { Plate, PopUp, toTexture, useCanvasTexture, useHover } from './bits';
@@ -36,10 +37,11 @@ function makeLeaf(w: number, d: number) {
 
 const flat = (p: Painted | null) => (p ? toTexture(p.canvas) : null);
 function usePages() {
-  const { lesson, student, quality } = useApp(), k = quality === 'high' ? 1.25 : 0.85, name = student?.name ?? '';
+  const { lesson, student, quality, section } = useApp(), k = quality === 'high' ? 1.25 : 0.85, name = student?.name ?? '';
   const inside = useMemo(() => insidePage(k, lesson, name), [k, lesson, name]);
-  const fixed = useMemo(() => ({ cover: coverPage(k * 0.75), contents: contentsPage(k), right: lessonPage(k, lesson, 'right'), left: lessonPage(k, lesson, 'left'), mapR: mapPage(k * 0.8, 'right'), mapL: mapPage(k * 0.8, 'left') }), [k, lesson]);
-  return useMemo(() => { const all = { ...fixed, inside }; return Object.fromEntries(Object.entries(all).map(([n, p]) => [n, { map: flat(p)!, hot: p.hot }])) as unknown as Record<keyof typeof all, { map: THREE.Texture; hot: Hot[] }>; }, [fixed, inside]);
+  const fixed = useMemo(() => ({ cover: coverPage(k * 0.75), right: lessonPage(k, lesson, 'right'), left: lessonPage(k, lesson, 'left'), mapR: mapPage(k * 0.8, 'right', lesson.stages.length), mapL: mapPage(k * 0.8, 'left', lesson.stages.length) }), [k, lesson]);
+  const marks = JSON.stringify(Object.fromEntries(Object.entries(student?.lessons ?? {}).filter(([id]) => LESSONS[id]).map(([id, p]) => [id, { stars: Object.values(p.stages).reduce((n, x) => n + x.stars, 0), of: LESSONS[id].stages.length * 3 }]))), contents = useMemo(() => contentsPage(k, section, JSON.parse(marks)), [k, section, marks]);
+  return useMemo(() => { const all = { ...fixed, inside, contents }; return Object.fromEntries(Object.entries(all).map(([n, p]) => [n, { map: flat(p)!, hot: p.hot }])) as unknown as Record<keyof typeof all, { map: THREE.Texture; hot: Hot[] }>; }, [fixed, inside, contents]);
 }
 
 export const turning = { busy: false };
@@ -105,7 +107,8 @@ export const picked: { set: ((h: Hot | null) => void) | null } = { set: null };
 function tapHot(h: Hot) {
   const app = useApp.getState();
   if (h.type === 'lesson') return app.openLesson(h.id);
-  if (h.type === 'soon') { sfx('wrong'); return app.tell('هذا الدرس لم يُضَف بعد. ابدأ بالدرس ١٧-١.'); }
+  if (h.type === 'section') { sfx('page'); return app.set({ section: Number(h.id) }); }
+  if (h.type === 'soon') { sfx('wrong'); return app.tell('هذا الدرس لم يُضَف بعد.'); }
   if (h.type === 'stage') return app.enter(app.student?.lessons[app.lesson.id]?.stages[app.lesson.stages[0].id] ? h.id : app.lesson.stages[0].id);
   sfx('pop');
   if (h.type === 'concept') { app.sayConcept(h.id); picked.set?.(null); return; }

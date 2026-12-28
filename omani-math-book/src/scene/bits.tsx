@@ -2,7 +2,7 @@ import { useFrame, useThree, type ThreeEvent } from '@react-three/fiber';
 import { useEffect, useMemo, useRef, useState, type ReactNode, type RefObject } from 'react';
 import * as THREE from 'three';
 import gsap from 'gsap';
-import { box, canvas, UI, wrap } from './draw';
+import { box, canvas, richFit } from './draw';
 import { useModel } from './Model';
 
 export function toTexture(c: HTMLCanvasElement, srgb = true) {
@@ -22,9 +22,7 @@ export function Plate({ text, width = 1.4, height = 0.4, bg = '#fff', fg = '#0a3
   const H = 256, W = Math.round((H * width) / height);
   const tex = useCanvasTexture(W, H, [text, bg, fg, border, size].join('|'), (g) => {
     g.fillStyle = bg; g.fillRect(0, 0, W, H); box(g, 10, 10, W - 20, H - 20, 34, undefined, border, 9);
-    let f = H * size, lines: string[] = [];
-    for (; f > 20; f -= 4) { g.font = `800 ${f}px ${UI}`; lines = text.split('\n').flatMap((l) => wrap(g, l, W - 60)); if (lines.length * f * 1.3 <= H - 24 && lines.every((l) => g.measureText(l).width <= W - 56)) break; }
-    g.fillStyle = fg; g.textAlign = 'center'; g.textBaseline = 'middle'; lines.forEach((l, i) => g.fillText(l, W / 2, H / 2 + (i - (lines.length - 1) / 2) * f * 1.3 + f * 0.04));
+    richFit(g, text, W / 2, H / 2, W - 50, H - 26, H * size, { weight: 800, color: fg });
   });
   const ref = useRef<THREE.Group>(null), hover = useHover(!!onClick);
   useFrame((_, dt) => { if (ref.current) { const s = THREE.MathUtils.damp(ref.current.scale.x, hover.on ? 1.07 : 1, 12, dt); ref.current.scale.setScalar(s); } });

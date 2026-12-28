@@ -1,5 +1,6 @@
 import type { Tool } from '../engine/types';
 import { ar, UNIT } from '../engine/numbers';
+import { segments, type Seg } from '../engine/rich';
 
 export const UI = "Almarai, 'Noto Naskh Arabic', sans-serif";
 export const BOOK = "'Noto Naskh Arabic', Almarai, serif";
@@ -81,4 +82,57 @@ export function drawTool(g: Ctx, t: Tool, x: number, y: number, w: number, h: nu
     g.strokeStyle = '#4b6473'; g.lineWidth = h * 0.018; g.lineJoin = 'round'; g.beginPath(); g.moveTo(bx - w * 0.02, h * 0.01); g.lineTo(bx, h * 0.05); g.lineTo(bx, y1 - bw * 0.06); g.quadraticCurveTo(bx, y1, bx + bw * 0.06, y1); g.lineTo(bx + bw * 0.94, y1); g.quadraticCurveTo(bx + bw, y1, bx + bw, y1 - bw * 0.06); g.lineTo(bx + bw, h * 0.01); g.stroke();
   }
   g.restore();
+}
+
+// ---------- نص رياضي: كسور عمودية وأسس داخل سطر عربي ----------
+interface Rich { size: number; font?: string; weight?: number; color?: string; align?: 'right' | 'center' }
+type Tok = { seg: Seg; w: number; glue: boolean };
+const face = (o: Rich, k = 1) => `${o.weight ?? 700} ${o.size * k}px ${o.font ?? UI}`;
+const FR = 0.74;
+function toks(g: Ctx, src: string, o: Rich): Tok[] {
+  const out: Tok[] = []; let glue = false;
+  const width = (s: Seg) => { if (s.t === 'frac') { g.font = face(o, FR); const f = Math.max(g.measureText(s.n).width, g.measureText(s.d).width) + o.size * 0.18; g.font = face(o); return f + (s.w ? g.measureText(s.w).width + o.size * 0.1 : 0); } g.font = face(o, s.t === 'sup' ? 0.6 : 1); return g.measureText(s.s).width; };
+  for (const seg of segments(src)) {
+    if (seg.t !== 'text') { out.push({ seg, w: width(seg), glue }); glue = true; continue; }
+    for (const p of seg.s.split(/([ ]+)/)) { if (!p) continue; if (/^ +$/.test(p)) { glue = false; continue; } const x: Seg = { t: 'text', s: p }; out.push({ seg: x, w: width(x), glue }); glue = true; }
+  }
+  return out;
+}
+function rows(g: Ctx, src: string, o: Rich, max: number) {
+  const sp = o.size * 0.27, res: { t: Tok[]; w: number; tall: boolean }[] = [];
+  for (const line of src.split('\n')) {
+    let cur: Tok[] = [], w = 0; const t = toks(g, line, o), push = () => { res.push({ t: cur, w, tall: cur.some((x) => x.seg.t === 'frac') }); cur = []; w = 0; };
+    for (let i = 0; i < t.length;) { let j = i + 1, gw = t[i].w; while (j < t.length && t[j].glue) gw += t[j++].w; if (cur.length && w + sp + gw > max) push(); w += (cur.length ? sp : 0) + gw; cur.push(...t.slice(i, j)); i = j; }
+    push();
+  }
+  return res;
+}
+const LH = (r: { tall: boolean }, size: number) => size * (r.tall ? 1.95 : 1.42);
+export function richHeight(g: Ctx, src: string, max: number, o: Rich) { return rows(g, src, o, max).reduce((n, r) => n + LH(r, o.size), 0); }
+/** يكتب نصًا رياضيًا من أعلى y، ويعيد أسفل الكتلة. x حافة اليمين أو المركز. */
+export function rich(g: Ctx, src: string, x: number, y: number, max: number, o: Rich) {
+  g.save(); g.direction = 'rtl'; g.textBaseline = 'middle'; g.fillStyle = g.strokeStyle = o.color ?? '#22303c'; const sp = o.size * 0.27;
+  for (const r of rows(g, src, o, max)) {
+    const h = LH(r, o.size), cy = y + h / 2; let px = o.align === 'center' ? x + r.w / 2 : x;
+    r.t.forEach((t, i) => {
+      if (i && !t.glue) px -= sp;
+      const s = t.seg; g.textAlign = 'right';
+      if (s.t === 'text') { g.font = face(o); g.fillText(s.s, px, cy); }
+      else if (s.t === 'sup') { g.font = face(o, 0.6); g.fillText(s.s, px, cy - o.size * 0.36); }
+      else {
+        g.font = face(o); const ww = s.w ? g.measureText(s.w).width + o.size * 0.1 : 0, fw = t.w - ww, c = px - fw / 2; g.textAlign = 'center'; g.font = face(o, FR);
+        g.fillText(s.n, c, cy - o.size * 0.45); g.fillText(s.d, c, cy + o.size * 0.5); g.lineWidth = Math.max(1.5, o.size * 0.065); g.beginPath(); g.moveTo(c - fw / 2 + o.size * 0.03, cy); g.lineTo(c + fw / 2 - o.size * 0.03, cy); g.stroke();
+        if (s.w) { g.textAlign = 'left'; g.font = face(o); g.fillText(s.w, px - t.w, cy); }
+      }
+      px -= t.w;
+    });
+    y += h;
+  }
+  g.restore(); return y;
+}
+/** أكبر حجم خط يتسع في الصندوق، ثم يكتب في وسطه. */
+export function richFit(g: Ctx, src: string, cx: number, cy: number, w: number, h: number, size: number, o: Omit<Rich, 'size' | 'align'> = {}) {
+  let s = size; const ok = () => { const r = rows(g, src, { ...o, size: s }, w); return r.every((x) => x.w <= w + 1) && r.reduce((n, x) => n + LH(x, s), 0) <= h * 1.04; };
+  while (s > 9 && !ok()) s *= 0.93;
+  rich(g, src, cx, cy - richHeight(g, src, w, { ...o, size: s }) / 2, w, { ...o, size: s, align: 'center' });
 }

@@ -1,3 +1,6 @@
+import { startTask, useA } from '../stages/Activity';
+import { useT } from '../engine/tasks';
+import { solve } from '../engine/solve';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import { AdaptiveDpr, useProgress as useLoading } from '@react-three/drei';
 import { Bloom, EffectComposer, ToneMapping, Vignette } from '@react-three/postprocessing';
@@ -67,7 +70,7 @@ function Probe() {
   useEffect(() => {
     if (!testing) return;
     (window as unknown as Record<string, unknown>).__book = {
-      store: useApp, frames, info: () => ({ calls: gl.info.render.calls, tris: gl.info.render.triangles }),
+      store: useApp, act: useA, task: useT, startTask, solve, frames, info: () => ({ calls: gl.info.render.calls, tris: gl.info.render.triangles }),
       yaw: (n: string) => scene.getObjectByName(n)?.rotation.y, zoom: () => useShot.getState().zoom,
       at(name: string, u?: number, v?: number) {
         const o = scene.getObjectByName(name); if (!o) return null; o.updateWorldMatrix(true, true); let p: THREE.Vector3;

@@ -5,6 +5,7 @@ import { ProblemPanel, ProblemScene } from './Problem';
 import { LabPanel, LabScene } from './Lab';
 import { MatchPanel, MatchScene } from './Match';
 import { ConvertPanel, ConvertScene } from './Convert';
+import { ActivityPanel, ActivityScene } from './Activity';
 import { QuizPanel, QuizScene } from './Quiz';
 
 /** سجل أنواع المراحل: كل نوع له مشهد ثلاثي الأبعاد ولوحة تحكم. نوع جديد = سطر واحد هنا. */
@@ -15,6 +16,7 @@ const KIT: Kit = {
   lab: { Scene: LabScene, Panel: LabPanel },
   match: { Scene: MatchScene, Panel: MatchPanel },
   convert: { Scene: ConvertScene, Panel: ConvertPanel },
+  activity: { Scene: ActivityScene, Panel: ActivityPanel },
   quiz: { Scene: QuizScene, Panel: QuizPanel },
 };
 export const StageScene = ({ stage }: { stage: Stage }) => { const C = KIT[stage.kind].Scene as FC<{ stage: Stage }>; return <C stage={stage} />; };

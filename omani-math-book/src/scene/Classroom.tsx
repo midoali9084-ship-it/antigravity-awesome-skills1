@@ -24,8 +24,8 @@ export function Classroom() {
   const board = useCanvasTexture(1536, 768, lesson.id, (g) => {
     g.fillStyle = '#23574a'; g.fillRect(0, 0, 1536, 768); g.globalAlpha = 0.08; for (let i = 0; i < 40; i++) { g.fillStyle = '#fff'; g.fillRect(Math.random() * 1536, Math.random() * 768, 200 + Math.random() * 300, 6 + Math.random() * 22); } g.globalAlpha = 0.93;
     g.fillStyle = '#fdfbe8'; g.textAlign = 'center'; g.font = `800 104px ${UI}`; g.fillText('رحلتي في عالم الرياضيات', 768, 220);
-    g.fillStyle = '#ffd45c'; g.font = `700 74px ${UI}`; g.fillText(`${code(lesson.code)}  ${lesson.title}`, 768, 400);
-    g.strokeStyle = '#fdfbe8'; g.lineWidth = 6; g.beginPath(); g.moveTo(300, 480); g.lineTo(1236, 480); g.stroke(); g.fillStyle = '#bfe6f5'; g.font = `700 62px ${UI}`; g.fillText('الكتلة    •    السعة    •    الوحدات', 768, 610);
+    g.fillStyle = '#ffd45c'; g.font = `700 74px ${UI}`; g.fillText(`${code(lesson.code)}  ${lesson.title}`, 768, 400, 1380);
+    g.strokeStyle = '#fdfbe8'; g.lineWidth = 6; g.beginPath(); g.moveTo(300, 480); g.lineTo(1236, 480); g.stroke(); g.fillStyle = '#bfe6f5'; g.font = `700 62px ${UI}`; g.fillText(lesson.concepts.length > 1 ? lesson.concepts.slice(0, 3).map((c) => c.term).join('    •    ') : `محور ${lesson.strand}`, 768, 610, 1300);
   }, true);
   useEffect(() => {
     const w = o.mat('wood')!, b = o.mat('board'); w.map = wood; w.color.set('#fff'); w.roughness = 0.62; wood.repeat.set(1.5, 1); w.needsUpdate = true;
