@@ -4,8 +4,9 @@ export default async function () {
   const t = await open(); const { page } = t;
   await page.fill('[name=name]', 'سارة'); await page.fill('[name=section]', '٦/١'); await t.click('login'); await t.wait(1200);
   const c = await t.at('cover', 0.2, 0.5); await t.swipe(c, { x: c.x + 330, y: c.y }); await t.until(() => t.store('(s) => s.spread === 1'), 'فتح الغلاف بالسحب');
-  await t.tap('page_contents', 0.5, 0.38); await t.wait(200); ok((await page.locator('.bubble').innerText()).includes('لم يُضَف'), 'الدرس غير المتاح يخبر الطالب'); eq(await t.store('(s) => s.spread'), 1, 'يبقى في الفهرس');
-  await t.tap('page_contents', 0.5, 0.29); await t.until(() => t.store('(s) => s.spread === 2'), 'اختيار الدرس ينقل إلى صفحته'); await t.wait(2000);
+  await t.tap('page_contents', 0.5, 0.38); await t.until(() => t.store("(s) => s.spread === 2 && s.lesson.id !== '17-1'"), 'لمس درس آخر يفتحه'); await t.wait(1500);
+  await page.evaluate(() => window.__book.store.getState().go(1)); await t.until(() => t.store('(s) => s.spread === 1'), 'العودة إلى الفهرس'); await t.wait(1800);
+  await t.tap('page_contents', 0.5, 0.29); await t.until(() => t.store("(s) => s.spread === 2 && s.lesson.id === '17-1'"), 'اختيار الدرس ينقل إلى صفحته'); await t.wait(2000);
   await t.tap('page_left', 0.82, 0.12); await page.waitForSelector('.card'); ok((await page.locator('.card').innerText()).includes('٢٧٥ غم'), 'بطاقة المكوّن ٤'); await page.click('.card .x');
   await t.tap('page_left', 0.83, 0.66); await page.waitForSelector('.card canvas'); ok(!(await page.locator('.card').innerText()).includes('١٨٠٠'), 'القراءة لا تُكشف'); await page.click('.card .x');
   await t.tap('page_right', 0.6, 0.512); await t.wait(200); ok((await page.locator('.bubble').innerText()).includes('السعة'), 'مفردة تُنطق وتظهر');
