@@ -26,23 +26,35 @@ const long = (o: string[]) => o.some((x) => plain(x).length > 24);
 /** مشهد مهمة واحدة: اللوحة + خيارات أو بطاقات مجسّمة. يُستعمل في مراحل النشاط والاختبار. */
 export function TaskScene({ task }: { task: Task }) {
   const compact = useCompact(), W = compact ? 4.5 : 5.2, i = task.input, b = task.board, solved = useT((s) => s.solved && s.id === task.id), live = useT((s) => s.id === task.id);
-  const place = i.type === 'place', plates = i.type === 'pick' && !(b && long(i.options));
+  const place = i.type === 'place', bins = place && i.slots.some((x) => x.many), plates = i.type === 'pick' && !(b && long(i.options));
   if (!live) return null;
   return (
     <group key={task.id}>
-      {b && <PopUp delay={0.25} position={[0, place ? 1.93 : plates ? 1.55 : 1.42, place ? -1.0 : -0.62]}><BoardView board={b} task={task} w={place ? W * 0.92 : W} h={place ? 1.15 : plates ? 1.95 : 2.2} /></PopUp>}
+      {b && <PopUp delay={0.25} position={[0, place ? (bins ? 1.93 : 1.9) : plates ? 1.55 : 1.42, place ? -1.0 : -0.62]}><BoardView board={b} task={task} w={place ? W * 0.92 : W} h={place ? (bins ? 1.15 : 1.55) : plates ? 1.95 : 2.2} /></PopUp>}
+      {i.type === 'num' && !b && <Slates fields={i.fields} W={W} />}
+      {i.type === 'open' && !b && <PopUp delay={0.3} position={[0, 1.45, -0.6]}><Plate text="نشاط في دفترك" width={W * 0.7} height={0.8} size={0.5} bg="#fff6dd" border="#e09a1a" fg="#4a3300" /></PopUp>}
       {plates && <Options task={task} W={W} board={!!b} />}
       {place && <PlaceScene task={task} input={i} W={W + 0.2} board={!!b} />}
       {solved && <StarBurst position={[0, 0.9, 0.5]} count={16} />}
     </group>
   );
 }
+/** مهمة كتابة بلا لوحة: بطاقة مجسّمة لكل خانة، يظهر عليها ما يكتبه الطالب، ولمسها ينقله إلى خانتها. */
+function Slates({ fields, W }: { fields: Field[]; W: number }) {
+  const { vals, right, solved, shown } = useT(), n = fields.length, per = n > 3 ? 2 : 1, rows = Math.ceil(n / per), h = Math.min(0.72, 2.2 / rows), w = per === 2 ? W / 2 : Math.min(W, 4.2);
+  return <>{fields.map((f, k) => {
+    const v = (vals[k] ?? []).map((x) => x || '؟'), text = f.kind === 'time' ? `${v[0]}:${v[1]}` : f.kind === 'frac' ? `{${v[0]}/${v[1]}}` : f.kind === 'mixed' ? `{${v[0]} ${v[1]}/${v[2]}}` : v[0] ?? '؟', r = Math.floor(k / per), good = solved || right[k], x = per === 1 || (n % 2 && k === n - 1) ? 0 : (0.5 - (k % 2)) * w, lw = f.label ? w * 0.56 : 0, vw = w - lw - 0.16, y = 1.42 + ((rows - 1) / 2 - r) * (h + 0.06), go = () => document.querySelector<HTMLInputElement>(`[data-id="f${k}-0"]`)?.focus();
+    return <PopUp key={k} delay={0.25 + k * 0.07} position={[x, y, -0.65 + r * 0.06]}>
+      {f.label && <Plate text={f.label.replace(/\s*=\s*؟?$/, '')} width={lw} height={h - 0.04} size={0.4} position={[(vw + 0.08) / 2, 0, 0]} />}
+      <Plate name={`slate_${k}`} text={f.suffix ? `${text} ${f.suffix}` : text} width={f.label ? vw : Math.min(w, 2.6)} height={h - 0.04} size={0.5} position={[f.label ? -(lw + 0.08) / 2 : 0, 0, 0.03]} bg={good ? '#8dc63f' : shown ? '#f6c9d3' : '#ffd45c'} fg={good ? '#fff' : '#4a3300'} border={good ? '#5f9e1f' : shown ? '#c81f5a' : '#e09a1a'} onClick={go} />
+    </PopUp>; })}</>;
+}
 const orders = new Map<string, number[]>();
 const orderOf = (t: Task, run: number) => { const k = `${t.id}/${run}`; if (!orders.has(k) && t.input.type === 'pick') { const o = t.input.options, nums = o.every((x) => /^[<>=]$/.test(x)); orders.set(k, nums ? o.map((_, n) => n) : shuffle(o.map((_, n) => n))); } return orders.get(k) ?? []; };
 export function togglePick(t: Task, k: number) { const s = useT.getState(); if (s.solved || s.shown || s.locked || t.input.type !== 'pick') return; sfx('tap'); const multi = Array.isArray(t.input.answer); useT.setState({ pick: multi ? (s.pick.includes(k) ? s.pick.filter((x) => x !== k) : [...s.pick, k]) : [k] }); }
 function Options({ task, W, board }: { task: Task; W: number; board: boolean }) {
   const { pick, solved, shown } = useT(), run = useApp((s) => s.run), i = task.input as Extract<Task['input'], { type: 'pick' }>, n = i.options.length, list = !board && long(i.options), per = list ? 1 : board ? Math.min(n, n > 5 ? Math.ceil(n / 2) : n) : n > 9 ? 4 : n > 4 ? 3 : n > 2 ? 2 : n, rows = Math.ceil(n / per), cw = Math.min(list ? 9 : 2, W / per), rh = board ? 0.42 : Math.min(0.72, 2.3 / rows), ans = Array.isArray(i.answer) ? i.answer : [i.answer];
-  return <>{orderOf(task, run).map((k, p) => { const r = Math.floor(p / per), inRow = Math.min(per, n - r * per), x = ((inRow - 1) / 2 - (p % per)) * cw, on = pick.includes(k), good = shown && ans.includes(k) || solved && on, bad = shown && on && !good; return <PopUp key={k} delay={0.35 + p * 0.05} position={board ? [x, 0.2, 0.75 + r * 0.5] : [x, 1.25 + ((rows - 1) / 2 - r) * rh, -0.75 + r * 0.12]}><Plate name={`opt_${k}`} text={i.options[k]} width={cw - 0.1} height={rh - 0.06} rotation={[board ? -0.6 : -0.08, 0, 0]} bg={good ? '#8dc63f' : bad ? '#f6c9d3' : on ? '#ffd45c' : '#fff'} fg={good ? '#fff' : '#0a3f73'} border={good ? '#5f9e1f' : bad ? '#c81f5a' : on ? '#e09a1a' : '#005bac'} size={i.options.every((x) => x.length < 3) ? 0.85 : 0.46} onClick={() => togglePick(task, k)} /></PopUp>; })}</>;
+  return <>{orderOf(task, run).map((k, p) => { const r = Math.floor(p / per), inRow = Math.min(per, n - r * per), x = ((inRow - 1) / 2 - (p % per)) * cw, on = pick.includes(k), good = shown && ans.includes(k) || solved && on, bad = shown && on && !good; return <PopUp key={k} delay={0.35 + p * 0.05} position={board ? [x, 0.2 + (rows - 1 - r) * 0.26, 0.75 + r * 0.46] : [x, 1.25 + ((rows - 1) / 2 - r) * rh, -0.75 + r * 0.12]}><Plate name={`opt_${k}`} text={i.options[k]} width={cw - 0.1} height={rh - 0.06} rotation={[board ? -0.6 : -0.08, 0, 0]} bg={good ? '#8dc63f' : bad ? '#f6c9d3' : on ? '#ffd45c' : '#fff'} fg={good ? '#fff' : '#0a3f73'} border={good ? '#5f9e1f' : bad ? '#c81f5a' : on ? '#e09a1a' : '#005bac'} size={i.options.every((x) => x.length < 3) ? 0.85 : 0.46} onClick={() => togglePick(task, k)} /></PopUp>; })}</>;
 }
 
 // ---------- لوحة الإجابة ----------
@@ -82,7 +94,7 @@ type St = StageOf<'activity'>;
 
 export function ActivityScene({ stage }: { stage: St }) {
   const i = useA((s) => s.i), compact = useCompact(), t = stage.data.tasks[i];
-  useStageShot({ at: [0, 1.2, 0.1], dir: [0, 0.3, 1], w: compact ? 4.7 : 5.7, h: 2.95 }, [compact]);
+  useStageShot({ at: [0, compact ? 1.7 : 1.28, 0.1], dir: [0, 0.3, 1], w: compact ? 4.7 : 5.7, h: 2.95 }, [compact]);
   return <group position-y={FLOOR}><PaperSet theme={stage.data.theme} plain />{t && <TaskScene key={t.id} task={t} />}<PopUp delay={0.8} position={[compact ? -2.1 : -2.72, 0.01, compact ? 1.75 : 1.35]}><Assistant position={[0, 0, 0]} scale={compact ? 0.42 : 0.5} face={0.4} /></PopUp></group>;
 }
 export function ActivityPanel({ stage }: { stage: St }) {

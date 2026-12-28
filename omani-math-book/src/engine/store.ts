@@ -3,6 +3,7 @@ import type { Answer, Lesson, Line, StudentRecord } from './types';
 import { LESSONS, itemOf, sectionOf, stageOf } from './lessons';
 import { addAnswer, currentStage, finishStage, isOpen, type Result, type Reward } from './progress';
 import { getRepo, type Repo } from './repo';
+import { plain } from './rich';
 import { setMuted, sfx, speak, stopVoice } from './audio';
 import core from './lines.json';
 
@@ -33,6 +34,8 @@ const forced = new URLSearchParams(globalThis.location?.search ?? '').get('q');
 let timer: ReturnType<typeof setTimeout> | undefined;
 
 /** يعود الطالب إلى آخر درس عمل فيه. */
+/** الدروس العامة لها حزمة صوت واحدة لكل درس. */
+const packOf = (l: Lesson) => (l.items.length ? null : l.id);
 const resume = (s: StudentRecord) => { const at = (id: string) => Math.max(0, ...Object.values(s.lessons[id].stages).map((x) => x.at)), id = Object.keys(s.lessons).filter((k) => LESSONS[k]).sort((a, b) => at(b) - at(a))[0]; return id ? { lesson: LESSONS[id], section: sectionOf(id) } : {}; };
 
 export const useApp = create<App>((set, get) => {
@@ -72,11 +75,11 @@ export const useApp = create<App>((set, get) => {
     say(key) {
       const own = get().lesson.lines[key], line = own ?? lines[key]; if (!line) return;
       const path = `${own ? get().lesson.id : 'core'}/${key}`;
-      set({ bubble: { ...line, path } }); speak(path, line.say ?? line.text);
+      set({ bubble: { ...line, path } }); speak(path, line.say ?? line.text, packOf(get().lesson));
     },
-    tell(text, say) { set({ bubble: { text, say, path: null } }); speak(null, say ?? text); },
+    tell(text, say) { set({ bubble: { text, say, path: null } }); speak(null, say ?? text, packOf(get().lesson)); },
     sayItem(id) { const l = get().lesson, i = itemOf(l, id); speak(`${l.id}/item_${id}`, i.say ?? i.name); },
-    sayConcept(id) { const l = get().lesson, c = l.concepts.find((x) => x.id === id)!; const path = `${l.id}/concept_${id}`; set({ bubble: { text: `${c.term}: ${c.text}${c.note ? ` ${c.note}` : ''}`, path } }); speak(path, c.say ?? c.text); },
+    sayConcept(id) { const l = get().lesson, c = l.concepts.find((x) => x.id === id)!; const path = `${l.id}/concept_${id}`; set({ bubble: { text: plain(`${c.term}: ${c.text}${c.note ? ` ${c.note}` : ''}`), path } }); speak(path, c.say ?? c.text, packOf(l)); },
     hush() { stopVoice(); set({ bubble: null }); },
     answer(a) {
       const { student, lesson, stageId } = get(); if (!student || !stageId) return;

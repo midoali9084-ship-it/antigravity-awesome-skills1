@@ -24,7 +24,7 @@ export default function World() {
   useEffect(() => { Promise.all([loadFonts(), renderThumbs()]).then(() => setAssets(true), () => setFail(true)); }, []);
   return (
     <>
-      <Canvas shadows="percentage" dpr={testing ? 0.5 : quality === 'high' ? [1, 2] : [1, 1.5]} camera={{ fov: 32, near: 0.1, far: 90, position: [6, 5, 17] }} gl={{ antialias: quality === 'low' && !testing, powerPreference: 'high-performance', toneMapping: THREE.ACESFilmicToneMapping, toneMappingExposure: 0.95 }} style={{ touchAction: 'none' }}>
+      <Canvas onPointerDown={() => useApp.setState({ bubble: null })} shadows="percentage" dpr={testing ? 0.5 : quality === 'high' ? [1, 2] : [1, 1.5]} camera={{ fov: 32, near: 0.1, far: 90, position: [6, 5, 17] }} gl={{ antialias: quality === 'low' && !testing, powerPreference: 'high-performance', toneMapping: THREE.ACESFilmicToneMapping, toneMappingExposure: 0.95 }} style={{ touchAction: 'none' }}>
         {assets && <Suspense fallback={null}><Classroom /><Book /><Active /><Ready /></Suspense>}
         <CameraRig /><Zoom /><AdaptiveDpr /><Probe />
         {quality === 'high' && assets && <EffectComposer multisampling={4}><Bloom intensity={0.3} luminanceThreshold={1.4} mipmapBlur radius={0.6} /><Vignette offset={0.28} darkness={0.42} /><ToneMapping mode={ToneMappingMode.ACES_FILMIC} /></EffectComposer>}
@@ -72,6 +72,8 @@ function Probe() {
     (window as unknown as Record<string, unknown>).__book = {
       store: useApp, act: useA, task: useT, startTask, solve, frames, info: () => ({ calls: gl.info.render.calls, tris: gl.info.render.triangles }),
       yaw: (n: string) => scene.getObjectByName(n)?.rotation.y, zoom: () => useShot.getState().zoom,
+      size: (n: string) => (scene.getObjectByName(n) as THREE.Mesh & { geometry: THREE.PlaneGeometry })?.geometry.parameters,
+      on(name: string, x: number, y: number) { const o = scene.getObjectByName(name)!; o.updateWorldMatrix(true, false); const p = new THREE.Vector3(x, y, 0).applyMatrix4(o.matrixWorld).project(camera); return { x: ((p.x + 1) / 2) * size.width, y: ((1 - p.y) / 2) * size.height }; },
       at(name: string, u?: number, v?: number) {
         const o = scene.getObjectByName(name); if (!o) return null; o.updateWorldMatrix(true, true); let p: THREE.Vector3;
         const g = (o as THREE.Mesh).geometry;

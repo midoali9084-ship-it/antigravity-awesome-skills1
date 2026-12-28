@@ -1,3 +1,4 @@
+import { spoken } from '../engine/rich';
 import type { Board, Color, Field, Lesson, PlanShape, Pt, Skill, Slot, Stage, Task, TaskInput, Theme } from '../engine/types';
 
 /**
@@ -67,12 +68,12 @@ export function lesson(s: Spec): Lesson {
   ];
   return {
     id: s.id, code: arD(s.id), title: s.title, strand: s.strand, footer: `الوحدة ${s.unit}: النشاط الأساسيّ ${arD(s.id)} ${s.title}`, pages: s.pages, objectives: s.objectives, items: [], tools: [],
-    concepts: (s.vocab ?? []).map(([term, text, note], i) => ({ id: `c${i + 1}`, term, text, note, say: `${term}: ${text}. ${note ?? ''}` })),
+    concepts: (s.vocab ?? []).map(([term, text, note], i) => ({ id: `c${i + 1}`, term, text, note, say: spoken(`${term}: ${text} ${note ?? ''}`) })),
     bookPages: {
       right: [{ type: 'strand' }, { type: 'story', title: s.explore.title ?? 'لنستكشف', stage: ids[0], board: s.explore.board, text: s.explore.text }, ...(s.vocab?.length ? [{ type: 'vocab' as const, title: 'المفردات' }] : []), { type: 'stage', stage: ids[0] }],
       left: [...ids.slice(1), 'quiz'].map((x) => ({ type: 'stage' as const, stage: x })),
     },
-    lines: { intro: { text: s.explore.say, say: s.explore.say }, ...Object.fromEntries(s.stages.map((x, i) => [ids[i], { text: x.say, say: x.say }])), quiz: { text: 'وصلت إلى الاختبار النهائي. اقرأ كل سؤال بهدوء، فلكل سؤال إجابة واحدة.', say: 'وصلت إلى الاختبار النهائي. اقرأ كل سؤال بهدوء، فلكل سؤال إجابة واحدة.' } },
+    lines: { intro: { text: arD(s.explore.say), say: s.explore.say }, ...Object.fromEntries(s.stages.map((x, i) => [ids[i], { text: arD(x.say), say: x.say }])), quiz: { text: 'وصلت إلى الاختبار النهائي. اقرأ كل سؤال بهدوء، فلكل سؤال إجابة واحدة.', say: 'وصلت إلى الاختبار النهائي. اقرأ كل سؤال بهدوء، فلكل سؤال إجابة واحدة.' } },
     stages, skills: Object.fromEntries(s.stages.map((x, i) => [ids[i], x.skill])),
     badges: [...s.stages.map((x, i) => ({ id: ids[i], title: `نجم ${x.short}`, text: `ثلاث نجوم في «${x.title}»`, icon: x.icon ?? ['gauge', 'spark', 'swap', 'flask'][i % 4], when: { stage: ids[i], stars: 3 } })), { id: 'master', title: 'بطل الدرس', text: '٩٠٪ أو أكثر في الاختبار النهائي', icon: 'crown', when: { quiz: 90 } }],
   };

@@ -2,7 +2,7 @@ import { f, lesson, match, num, open, pick, points } from './make';
 import type { Board, Color, Pt } from '../engine/types';
 
 const T: Pt[] = [[1, 3], [3, 3], [3, 4]], tri = (mirror?: number, extra: { pts: Pt[]; color: Color; label?: string }[] = []): Board => ({ type: 'grid', cols: 6, rows: 6, mirror, polys: [{ pts: T, color: 'yellow' }, ...extra] });
-const axes = (pts: [number, number, string][], polys: { pts: Pt[]; color: Color }[] = [], mirror?: 'y'): Board => ({ type: 'grid', cols: 16, rows: 12, axes: [8, 6], mirror, polys, points: pts.map(([x, y, label]) => ({ x, y, label })) });
+const axes = (pts: [number, number, string][], polys: { pts: Pt[]; color: Color }[] = [], mirror?: 'y'): Board => ({ type: 'grid', cols: 14, rows: 8, axes: [7, 1], mirror, polys, points: pts.map(([x, y, label]) => ({ x, y, label })) });
 const A: [number, number, string][] = [[4, 5, 'أ'], [6, 3, 'ب'], [5, 2, 'ج'], [3, 4, 'د']], R: Pt[] = A.map(([x, y]) => [x, y]), I = R.map(([x, y]): Pt => [-x, y]);
 // نمط إفريز: حرف ┘ يتكرر، تُرسم وحداته أشرطة على شبكة.
 const L: Pt[] = [[0, 0], [2, 0], [2, 3], [1.4, 3], [1.4, 0.6], [0, 0.6]], frieze = (f: (p: Pt, k: number) => Pt): Board => ({ type: 'grid', cols: 12, rows: 3, polys: [0, 1, 2, 3].map((k) => ({ pts: L.map((p) => { const [x, y] = f(p, k); return [x + 3 * k + 0.5, y] as Pt; }), color: k % 2 ? 'purple' : 'blue' })) });

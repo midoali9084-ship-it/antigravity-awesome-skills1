@@ -45,7 +45,7 @@ export function QuizScene({ stage }: { stage: Data }) {
   const { i, log } = useS(), compact = useCompact(), q = stage.data.questions[i];
   useEffect(() => { useS.setState({ i: 0, log: [], t0: performance.now(), ...setup(stage.data.questions[0]) }); begin(stage.data.questions[0]); }, []); // eslint-disable-line
   const task = q?.type === 'task', near = q?.type === 'reading' || q?.type === 'problem';
-  useStageShot(task ? { at: [0, 1.2, 0.1], dir: [0, 0.3, 1], w: compact ? 4.7 : 5.7, h: 2.95 } : near ? { at: [0, 1.15, 0], dir: [0, 0.3, 1], w: compact ? 3 : 3.6, h: 2.5 } : { at: [0, 1.1, 0.1], dir: [0, 0.42, 1], w: compact ? 4.8 : 5.7, h: 3.15 }, [near, task, compact]);
+  useStageShot(task ? { at: [0, compact ? 1.7 : 1.28, 0.1], dir: [0, 0.3, 1], w: compact ? 4.7 : 5.7, h: 2.95 } : near ? { at: [0, 1.15, 0], dir: [0, 0.3, 1], w: compact ? 3 : 3.6, h: 2.5 } : { at: [0, 1.1, 0.1], dir: [0, 0.42, 1], w: compact ? 4.8 : 5.7, h: 3.15 }, [near, task, compact]);
   if (!q) return null; const d = log[i];
   return (
     <group position-y={FLOOR}>

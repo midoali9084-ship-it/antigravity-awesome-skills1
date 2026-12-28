@@ -1,3 +1,4 @@
+// ص ٦٧ السؤال ٥: لا يطابق أي مستطيل ملوّن مساحة ٢٧٫٥ ومحيط ٢١، فحُذف اختيار اللون وبقي إيجاد البعدين.
 import { f, lesson, match, num, open, pick, plan, rect, table, yes } from './make';
 import type { Color, Field } from '../engine/types';
 

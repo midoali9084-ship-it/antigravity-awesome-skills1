@@ -7,8 +7,8 @@ export const done = () => browser.close();
 const ORDER = ['intro', 'car', 'lab', 'match', 'convert', 'quiz'];
 /** طالب أنهى المراحل السابقة لـ upTo. */
 export const student = (name, upTo, extra = {}) => ({ id: `${name}|٦/١`, name, section: '٦/١', xp: 40, badges: [], updatedAt: 1767000000000, lessons: { '17-1': { answers: [], quizBest: 0, quizTries: 0, stages: Object.fromEntries(ORDER.slice(0, ORDER.indexOf(upTo)).map((k) => [k, { stars: 2, attempts: 1, mistakes: 1, seconds: 60, score: 80, at: 1767000000000 }])), ...extra } } });
-export async function open({ mobile = false, as = null, others = [], path = '/' } = {}) {
-  const ctx = await browser.newContext(mobile ? { viewport: { width: 390, height: 760 }, hasTouch: true, isMobile: true, deviceScaleFactor: 1 } : { viewport: { width: 960, height: 580 } });
+export async function open({ size = { width: 960, height: 580 }, mobile = false, as = null, others = [], path = '/' } = {}) {
+  const ctx = await browser.newContext(mobile ? { viewport: { width: 390, height: 760 }, hasTouch: true, isMobile: true, deviceScaleFactor: 1 } : { viewport: size });
   const page = await ctx.newPage(), errors = []; page.setDefaultTimeout(15000);
   page.on('pageerror', (e) => errors.push(e.message)); page.on('console', (m) => m.type() === 'error' && errors.push(m.text())); page.on('response', (r) => r.status() >= 400 && errors.push(`${r.status()} ${r.url()}`));
   const all = [as, ...others].filter(Boolean);

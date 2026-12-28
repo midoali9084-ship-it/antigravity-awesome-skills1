@@ -1,3 +1,4 @@
+// ص ٦٢: مع شهور الكتاب «قبل مايو» لا يوجد حل يحقق كل العبارات، فاستُعملت الشهور من يناير إلى مايو (جابر يناير، سعيد فبراير، منى أبريل، ياسمين مايو).
 import { f, lesson, num, order, pick, place, table, time } from './make';
 import type { Board, Field } from '../engine/types';
 

@@ -12,7 +12,7 @@ describe.each(N.map((l) => [l.id, l] as const))('الدرس %s', (_, l) => {
   it('كل مهمة: الحل الصحيح يُقبل، والحالة الابتدائية لا تُقبل', () => {
     for (const { stage, t } of tasksOf(l)) {
       const at = `${stage}/${t.id}`; if (t.input.type === 'open') continue;
-      if (t.input.type === 'place' && t.input.expr !== undefined) { expect(evaluate(t, fresh(t)).ok, at).toBe(false); continue; }
+      if (t.input.type === 'place' && t.input.expr !== undefined) { expect(evaluate(t, fresh(t)).ok, at).toBe(false); }
       expect(evaluate(t, solve(t)), at).toMatchObject({ ready: true, ok: true }); expect(evaluate(t, fresh(t)).ok, at).toBe(false);
     }
   });
@@ -30,3 +30,4 @@ describe('المحرك العام', () => {
   it('علاقة أويلر لكل المجسمات', () => { for (const n of ['cube', 'cuboid', 'tetra', 'octa', 'dodeca', 'icosa', 'prism5', 'prism8', 'pyramid4', 'pyramid8'] as const) { const s = solid(n); expect(s.faces.length + s.verts.length - s.edges.length, n).toBe(2); } });
   it('خانة اللوحة لا تظهر إلا بعد الحل', () => { const t = N[0].stages.flatMap((s) => (s.kind === 'activity' ? s.data.tasks : [])).find((x) => x.input.type === 'num')!; expect(reveal('؟0', t, { right: [], shown: false })).toBe('؟'); expect(reveal('؟0', t, { right: [true], shown: false })).not.toBe('؟'); });
 });
+it('لا يُقبل المؤشر قبل تحريكه، ولا يبدأ عند الجواب', () => { for (const l of N) for (const { t } of tasksOf(l)) if (t.input.type === 'dial') { expect(evaluate(t, fresh(t)).ready, `${l.id}/${t.id}`).toBe(false); expect(evaluate(t, solve(t)).ok, `${l.id}/${t.id}`).toBe(true); expect(Math.abs(t.input.start - t.input.answer), `${l.id}/${t.id}`).toBeGreaterThan(t.input.tol); } });

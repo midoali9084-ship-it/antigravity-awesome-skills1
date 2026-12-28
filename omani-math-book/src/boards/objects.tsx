@@ -127,7 +127,7 @@ export function tapVessel(caps: number[], i: number) {
 /** مجسمات تُدار باليد، وتُبرَز أوجهها أو أحرفها أو رؤوسها، وتُلوَّن في مهام التلوين. */
 export const view = { mode: 'faces' as 'faces' | 'edges' | 'verts' | 'open' };
 export function Solids({ solids, w, h, task }: B<'solid'>) {
-  const n = solids.length, per = n > 4 ? Math.ceil(n / 2) : n, rows = Math.ceil(n / per), cw = Math.min(2.4, w / per), rh = h / rows, R = Math.min(cw * 0.46, (rh - (solids[0].label ? 0.42 : 0.1)) / 2.1);
+  const n = solids.length, fit = (per: number) => { const rows = Math.ceil(n / per), cw = Math.min(2.4, w / per), rh = h / rows; return { per, rows, cw, rh, R: Math.min(cw * 0.46, (rh - (solids[0].label ? 0.42 : 0.1)) / 2.1) }; }, a = fit(n), b = fit(Math.ceil(n / 2)), { per, rows, cw, rh, R } = b.R > a.R ? b : a;
   return <>{solids.map((s, i) => <group key={i} position={[((per - 1) / 2 - (i % per)) * cw, ((rows - 1) / 2 - Math.floor(i / per)) * rh + (s.label ? 0.16 : 0), 0]}><group scale={R}><Turn name={`solid_${i}`} auto={task?.input.type === 'paint' ? 0 : 0.35} start={0.5}><group rotation-x={0.2}><SolidMesh s={s} id={i} paint={task?.input.type === 'paint'} /></group></Turn></group>{s.label && <Txt text={s.label} size={0.18} max={cw * 0.95} bg="#fff" position={[0, -R * 1.02 - 0.16, 0.15]} />}</group>)}</>;
 }
 export const useView = () => { const [v, set] = useState(view.mode); useEffect(() => { const f = () => set(view.mode); subs.add(f); return () => { subs.delete(f); }; }, []); return v; };

@@ -1,4 +1,6 @@
 /** الصوت: مؤثرات مولّدة بالكود (بلا ملفات) + نطق عربي مسجّل، مع بديل من المتصفح عند غياب التسجيل. */
+import { voiceKey } from './rich';
+
 let ctx: AudioContext | null = null, master: GainNode | null = null, muted = false;
 const ac = () => {
   if (!ctx) { ctx = new AudioContext(); master = ctx.createGain(); master.gain.value = 0.35; master.connect(ctx.destination); }
@@ -41,23 +43,38 @@ export type Sfx = keyof typeof SFX;
 export const sfx = (k: Sfx) => { if (!muted) try { SFX[k](); } catch { /* المتصفح يمنع الصوت قبل أول لمسة */ } };
 
 let voice: HTMLAudioElement | null = null;
-export function stopVoice() { voice?.pause(); voice = null; globalThis.speechSynthesis?.cancel(); talking(false); }
+export function stopVoice() { turn++; voice?.pause(); voice = null; const c = clip; clip = null; try { c?.stop(); } catch { /* انتهى */ } globalThis.speechSynthesis?.cancel(); talking(false); }
 const listeners = new Set<(on: boolean) => void>();
 export const onTalk = (f: (on: boolean) => void) => { listeners.add(f); return () => { listeners.delete(f); }; };
 const talking = (on: boolean) => listeners.forEach((f) => f(on));
 
-/** ينطق ملف voice/<path>.mp3، وإن لم يوجد استعمل صوت الجهاز العربي إن توفر. */
-export function speak(path: string | null, text: string) {
-  stopVoice(); if (muted) return;
+/** حزمة صوت الدرس: ملف واحد فيه كل المقاطع، وفهرس {بصمة النص: [البداية، المدة]}. تُحمّل عند أول طلب، ويبقى آخر درس فقط في الذاكرة. */
+type Pack = { cues: Record<string, [number, number]>; audio: AudioBuffer };
+let pack: { id: string; load: Promise<Pack | null> } | null = null, clip: AudioBufferSourceNode | null = null, turn = 0;
+export function loadPack(id: string) {
+  if (pack?.id !== id) { const at = `${import.meta.env.BASE_URL}voice/${id}`; pack = { id, load: Promise.all([fetch(`${at}.json`), fetch(`${at}.mp3`)]).then(async ([c, m]) => (c.ok && m.ok ? { cues: (await c.json()) as Pack['cues'], audio: await ac().decodeAudioData(await m.arrayBuffer()) } : null)).catch(() => null) }; const mine = pack; void mine.load.then((p) => { if (!p && pack === mine) pack = null; }); }
+  return pack!.load;
+}
+
+/** ينطق مقطعًا من حزمة الدرس، أو ملف voice/<path>.mp3، وإن لم يوجد استعمل صوت الجهاز العربي إن توفر. */
+export function speak(path: string | null, text: string, lesson: string | null = null) {
+  stopVoice(); if (muted) return; const mine = turn;
   const tts = () => {
     const s = globalThis.speechSynthesis, v = s?.getVoices().find((x) => x.lang.startsWith('ar'));
     if (!v) return;
     const u = new SpeechSynthesisUtterance(text); u.voice = v; u.lang = v.lang; u.rate = 0.92; u.onstart = () => talking(true); u.onend = () => talking(false); s.speak(u);
   };
-  if (!path) return tts();
-  const a = new Audio(`${import.meta.env.BASE_URL}voice/${path}.mp3`); voice = a;
-  a.onplaying = () => { if (voice === a) talking(true); };
-  a.onended = () => { if (voice === a) talking(false); };
-  a.onerror = () => { if (voice === a) tts(); };
-  a.play().catch(() => { /* قبل أول لمسة: يبقى النص ظاهرًا */ });
+  const file = () => {
+    if (!path) return tts();
+    const a = new Audio(`${import.meta.env.BASE_URL}voice/${path}.mp3`); voice = a;
+    a.onplaying = () => { if (voice === a) talking(true); };
+    a.onended = () => { if (voice === a) talking(false); };
+    a.onerror = () => { if (voice === a) tts(); };
+    a.play().catch(() => { /* قبل أول لمسة: يبقى النص ظاهرًا */ });
+  };
+  if (!lesson || path?.startsWith('core/')) return file();
+  void loadPack(lesson).then((p) => {
+    if (mine !== turn || muted) return; const cue = p?.cues[voiceKey(text)]; if (!cue) return tts();
+    const c = ac(), n = c.createBufferSource(); n.buffer = p!.audio; n.connect(c.destination); n.onended = () => { if (clip === n) { clip = null; talking(false); } }; clip = n; n.start(0, cue[0], cue[1]); talking(true);
+  });
 }
