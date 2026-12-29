@@ -56,7 +56,7 @@ export function loadPack(id: string) {
   return pack!.load;
 }
 
-/** ينطق مقطعًا من حزمة الدرس، أو ملف voice/<path>.mp3، وإن لم يوجد استعمل صوت الجهاز العربي إن توفر. */
+/** ينطق مقطعًا من حزمة الدرس، أو ملف voice/<path>.mp3، وإن تعذّر تحميله استعمل صوت الجهاز العربي إن توفر. */
 export function speak(path: string | null, text: string, lesson: string | null = null) {
   stopVoice(); if (muted) return; const mine = turn;
   const tts = () => {
@@ -74,7 +74,7 @@ export function speak(path: string | null, text: string, lesson: string | null =
   };
   if (!lesson || path?.startsWith('core/')) return file();
   void loadPack(lesson).then((p) => {
-    if (mine !== turn || muted) return; const cue = p?.cues[voiceKey(text)]; if (!cue) return tts();
-    const c = ac(), n = c.createBufferSource(); n.buffer = p!.audio; n.connect(c.destination); n.onended = () => { if (clip === n) { clip = null; talking(false); } }; clip = n; n.start(0, cue[0], cue[1]); talking(true);
+    if (mine !== turn || muted) return; if (!p) return tts(); const cue = p.cues[voiceKey(text)]; if (!cue) return; // التلميحات غير المسجّلة تبقى مكتوبة، فلا يختلط صوتان
+    const c = ac(), n = c.createBufferSource(); n.buffer = p.audio; n.connect(c.destination); n.onended = () => { if (clip === n) { clip = null; talking(false); } }; clip = n; n.start(0, cue[0], cue[1]); talking(true);
   });
 }

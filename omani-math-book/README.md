@@ -42,12 +42,17 @@ export default lesson({
 
 شغّل `npm test` بعد الإضافة: يفحص أن حل كل مهمة مقبول، وأن الحالة الابتدائية لا تُقبل، وأن العنوان والمحور والصفحة تطابق الفهرس.
 
-النطق بصوت Piper محليًا (يحتاج إلى Python وملف صوت عربي، انظر رأس كل ملف). إن غاب المقطع استُعمل صوت الجهاز:
+النطق مسجّل بصوت «ريان» من خدمة OpenRadio: عبارات سالم والمفردات والأسئلة. التلميحات مكتوبة بلا صوت.
+المقاطع في `public/voice/`: حزمة لكل درس (`<درس>.mp3` مع فهرسه `<درس>.json`)، وملفات منفردة في `core/` و`17-1/`.
+كل مقطع مربوط ببصمة نصّه، فإذا غيّرت نصًا صمت مقطعه حتى يُسجَّل من جديد:
 
 ```bash
-node tools/voice_jobs.mjs jobs.json && python3 tools/build_voice_packs.py jobs.json 29-1   # حزمة الدروس العامة
-npm run voice                                                                              # الدرس ١٧-١
+node tools/voice_jobs.mjs jobs.json --no-hints        # النصوص ومفاتيحها
+# احفظ كل تسجيل باسم clips/<مفتاح>.npy (int16 أحادي، 24000 هرتز)، ثم:
+VOICE_CACHE=clips VOICE_RAW=1 VOICE_RATE=24000 python3 tools/build_voice_packs.py jobs.json 29-1
 ```
+
+`npm run voice` و`build_voice_packs.py` بلا مقاطع جاهزة يولّدان صوت Piper المحلي **ويستبدلان التسجيل الحالي**.
 
 ## بنية المشروع
 
